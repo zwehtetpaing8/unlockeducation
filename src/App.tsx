@@ -353,6 +353,7 @@ export default function App() {
                 transition={{ duration: 0.22 }}
               >
                 <HomeView 
+                  completedChapters={completedChapters}
                   onSelectChapter={(id) => {
                     setSelectedChapterId(id);
                     setActiveView('syllabus');
@@ -630,41 +631,41 @@ export default function App() {
           <div className="text-[10px] text-slate-400 font-medium text-center md:text-left">
             © 2026 Unlock Education. All rights reserved.
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <a 
               href="https://www.facebook.com/UnlockEducation25" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#1877F2] transition-colors flex items-center gap-1.5"
+              className="text-slate-400 hover:text-[#1877F2] transition-colors flex items-center gap-1.5 rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
               <Facebook className="w-4 h-4" />
-              <span className="hidden md:inline text-[10px] font-bold uppercase tracking-wide">Facebook</span>
+              <span className="hidden md:inline text-xs font-semibold">Facebook</span>
             </a>
             <a 
               href="https://www.youtube.com/@unlockedu25" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#FF0000] transition-colors flex items-center gap-1.5"
+              className="text-slate-400 hover:text-[#FF0000] transition-colors flex items-center gap-1.5 rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
               <Youtube className="w-4 h-4" />
-              <span className="hidden md:inline text-[10px] font-bold uppercase tracking-wide">YouTube</span>
+              <span className="hidden md:inline text-xs font-semibold">YouTube</span>
             </a>
             <a 
               href="https://t.me/UnlockEducation25" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#229ED9] transition-colors flex items-center gap-1.5"
+              className="text-slate-400 hover:text-[#229ED9] transition-colors flex items-center gap-1.5 rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
               <Send className="w-4 h-4" />
-              <span className="hidden md:inline text-[10px] font-bold uppercase tracking-wide">Channel</span>
+              <span className="hidden md:inline text-xs font-semibold">Telegram</span>
             </a>
             <button
               type="button"
               onClick={() => setIsBugModalOpen(true)}
-              className="text-slate-400 hover:text-emerald-500 transition-colors flex items-center gap-1.5 ml-2 cursor-pointer rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+              className="text-slate-400 hover:text-emerald-500 transition-colors flex items-center gap-1.5 ml-1 cursor-pointer rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
               <Bug className="w-4 h-4" />
-              <span className="hidden md:inline text-[10px] font-bold uppercase tracking-wide">Report Bug</span>
+              <span className="hidden md:inline text-xs font-semibold">Report Bug</span>
             </button>
           </div>
         </div>
@@ -782,8 +783,9 @@ export default function App() {
                           </a>
                           <span className="text-slate-300 dark:text-slate-700">|</span>
                           <button
+                            type="button"
                             onClick={copyEmail}
-                            className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1 cursor-pointer rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                           >
                             {copied ? (
                               <>

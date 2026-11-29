@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Play,
   ChevronLeft,
@@ -99,6 +99,20 @@ export default function VideoLessons({
     Boolean(initialVideoId)
   );
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [failedThumbIds, setFailedThumbIds] = useState<Record<string, boolean>>({});
+  const playerContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const selectVideoAndRevealPlayer = (videoId: string) => {
+    setHasUserPickedVideo(true);
+    setSelectedVideoId(videoId);
+    if (
+      typeof window !== 'undefined' &&
+      window.innerWidth < 1024 &&
+      playerContainerRef.current
+    ) {
+      playerContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
 
   // Sync when initialPlaylistId / initialVideoId changes from parent navigation
   useEffect(() => {
@@ -210,8 +224,9 @@ export default function VideoLessons({
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           {onOpenAllVideos && (
             <button
+              type="button"
               onClick={onOpenAllVideos}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 min-h-[42px] bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               Browse All Video Lessons
@@ -338,7 +353,7 @@ export default function VideoLessons({
       {/* Two-Zone Course Player */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Zone 1: Active Video Player + Lesson Details (8 cols) */}
-        <div className="lg:col-span-8 space-y-3.5 min-w-0">
+        <div ref={playerContainerRef} className="lg:col-span-8 space-y-3.5 min-w-0">
           <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200/80 dark:border-slate-800 shadow-sm">
             <iframe
               key={`${activeVideo.id}-${activeCollection.id}`}
@@ -493,16 +508,14 @@ export default function VideoLessons({
                 return (
                     <button
                       key={video.id}
-                      onClick={() => {
-                        setHasUserPickedVideo(true);
-                        setSelectedVideoId(video.id);
-                      }}
-                    className={`w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-colors cursor-pointer border ${
-                      isActive
-                        ? 'bg-indigo-50/90 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70'
-                        : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                    }`}
-                  >
+                      type="button"
+                      onClick={() => selectVideoAndRevealPlayer(video.id)}
+                      className={`w-full min-h-[56px] flex items-center gap-2.5 p-2 rounded-xl text-left transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+                        isActive
+                          ? 'bg-indigo-50/90 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70'
+                          : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      }`}
+                    >
                     <span
                       className={`w-5 text-center text-[11px] font-mono font-bold tabular-nums shrink-0 ${
                         isActive
@@ -513,13 +526,21 @@ export default function VideoLessons({
                       {String(lessonNum).padStart(2, '0')}
                     </span>
 
-                    <div className="relative w-24 aspect-video rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
-                      <img
-                        src={video.thumbnail}
-                        alt={video.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="relative w-24 aspect-video rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0 flex items-center justify-center">
+                      {failedThumbIds[video.id] || !video.thumbnail ? (
+                        <Play className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                      ) : (
+                        <img
+                          src={video.thumbnail}
+                          alt={video.title}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedThumbIds((prev) => ({ ...prev, [video.id]: true }))
+                          }
+                          className="w-full h-full object-cover"
+                        />
+                      )}
                       {isActive && (
                         <div className="absolute inset-0 bg-indigo-950/45 flex items-center justify-center">
                           <Play className="w-4 h-4 text-white fill-white" />

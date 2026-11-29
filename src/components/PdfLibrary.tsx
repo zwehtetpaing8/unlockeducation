@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, Share2, Check, FileText, ArrowLeft, Eye } from 'lucide-react';
+import { Download, Share2, Check, FileText, ArrowLeft, Eye, ArrowUp } from 'lucide-react';
 import { pdfResources, pdfChapters, PdfCategory } from '../data/pdfResources';
 
 const getPdfIdFromLocation = () => {
@@ -19,6 +19,7 @@ export default function PdfLibrary() {
   const [selectedChapterId, setSelectedChapterId] = useState<'all' | number>('all');
   const [selectedCategory, setSelectedCategory] = useState<'all' | PdfCategory>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [failedPages, setFailedPages] = useState<Record<string, boolean>>({});
 
   // Sync URL and document.title with viewingPdfId using clean /pdfs/<id> paths
   useEffect(() => {
@@ -124,25 +125,81 @@ export default function PdfLibrary() {
 
         {/* Image Pages */}
         <div className="space-y-4">
-          {viewingPdf.pages.map((pageUrl, idx) => (
-            <div
-              key={idx}
-              className="w-full bg-white rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden"
-            >
-              <div className="bg-slate-50/90 dark:bg-slate-800/80 px-4 py-2 text-xs font-mono font-medium text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800">
-                <span className="tabular-nums">Page {idx + 1}</span>
-                <span className="shrink-0 tabular-nums text-[11px]">
-                  {idx + 1} / {viewingPdf.pageCount}
-                </span>
+          {viewingPdf.pages.map((pageUrl, idx) => {
+            const pageKey = `${viewingPdf.id}-${idx}`;
+            const hasError = failedPages[pageKey];
+            return (
+              <div
+                key={idx}
+                className="w-full bg-white rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden"
+              >
+                <div className="bg-slate-50/90 dark:bg-slate-800/80 px-4 py-2 text-xs font-mono font-medium text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800">
+                  <span className="tabular-nums">Page {idx + 1}</span>
+                  <span className="shrink-0 tabular-nums text-[11px]">
+                    {idx + 1} / {viewingPdf.pageCount}
+                  </span>
+                </div>
+                {hasError ? (
+                  <div className="py-16 px-4 text-center bg-slate-50 dark:bg-slate-900 space-y-2">
+                    <FileText className="w-7 h-7 text-slate-400 mx-auto" />
+                    <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                      Preview image for Page {idx + 1} could not be displayed.
+                    </p>
+                    <a
+                      href={viewingPdf.pdfUrl}
+                      download={viewingPdf.downloadName}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Download Full PDF
+                    </a>
+                  </div>
+                ) : (
+                  <img
+                    src={pageUrl}
+                    alt={`${viewingPdf.fileName} - Page ${idx + 1}`}
+                    loading={idx <= 1 ? 'eager' : 'lazy'}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setFailedPages((prev) => ({ ...prev, [pageKey]: true }))
+                    }
+                    className="w-full h-auto block"
+                  />
+                )}
               </div>
-              <img
-                src={pageUrl}
-                alt={`${viewingPdf.fileName} - Page ${idx + 1}`}
-                loading={idx <= 1 ? 'eager' : 'lazy'}
-                className="w-full h-auto block"
-              />
-            </div>
-          ))}
+            );
+          })}
+        </div>
+
+        {/* Bottom Reader Footer Bar */}
+        <div className="bg-white dark:bg-slate-900 p-3 sm:px-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setViewingPdfId(null)}
+            className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to All Files</span>
+          </button>
+
+          <div className="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+              <span>Top</span>
+            </button>
+            <a
+              href={viewingPdf.pdfUrl}
+              download={viewingPdf.downloadName}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[38px] bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
       </div>
     );
@@ -238,11 +295,20 @@ export default function PdfLibrary() {
             return (
               <div
                 key={file.id}
+                role={file.available ? 'button' : undefined}
+                tabIndex={file.available ? 0 : undefined}
                 onClick={() => {
                   if (!file.available) return;
                   setViewingPdfId(file.id);
                 }}
-                className={`px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                onKeyDown={(e) => {
+                  if (!file.available) return;
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setViewingPdfId(file.id);
+                  }
+                }}
+                className={`px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
                   file.available
                     ? 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 cursor-pointer'
                     : 'opacity-60'

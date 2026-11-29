@@ -766,7 +766,7 @@ export const ch2SectionD2024Solutions: AnimatedProofQuestion[] = [
         id: 'd2024-q6-11',
         kind: 'math',
         indent: true,
-        content: '\\ge k + 2',
+        content: '\\ge k + 2 \\quad (\\because k \\le 2k, \\; k \\ge 1)',
       },
       {
         id: 'd2024-q6-12',

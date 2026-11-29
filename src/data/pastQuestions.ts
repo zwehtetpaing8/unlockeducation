@@ -1452,6 +1452,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 7,
     questionText:
       'Prove that $\\dfrac{1}{1 \\cdot 3} + \\dfrac{1}{3 \\cdot 5} + \\dfrac{1}{5 \\cdot 7} + \\cdots + \\dfrac{1}{(2n - 1)(2n + 1)} = \\dfrac{n}{2n + 1}$ for all natural numbers $n$ by the use of the mathematical induction principle.',
+    animatedProofNumber: 7,
   },
   {
     id: 'pq-c2-d-8',
@@ -1462,6 +1463,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 8,
     questionText:
       'Prove that $1 + \\dfrac{1}{1 + 2} + \\dfrac{1}{1 + 2 + 3} + \\cdots + \\dfrac{1}{1 + 2 + 3 + \\cdots + n} = \\dfrac{2n}{n + 1}$ for all natural numbers $n$ by the use of the mathematical induction principle.',
+    animatedProofNumber: 8,
   },
   {
     id: 'pq-c2-d-9',
@@ -1472,6 +1474,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 9,
     questionText:
       'Prove that $\\dfrac{1}{3} + \\dfrac{1}{9} + \\dfrac{1}{27} + \\cdots + \\dfrac{1}{3^n} = \\dfrac{3^n - 1}{2(3^n)}$ for all natural numbers $n$, by using the principle of the mathematical induction.',
+    animatedProofNumber: 9,
   },
   {
     id: 'pq-c2-d-10',
@@ -1482,6 +1485,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 10,
     questionText:
       'Prove that $1^3 + 3^3 + 5^3 + \\cdots + (2n - 1)^3 = n^2(2n^2 - 1)$ for all natural numbers $n$ by the use of the mathematical induction principle.',
+    animatedProofNumber: 10,
   },
   {
     id: 'pq-c2-d-11',
@@ -1492,6 +1496,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 11,
     questionText:
       'Prove that $2^2 + 4^2 + 6^2 + \\cdots + (2n)^2 = \\dfrac{2}{3}n(n + 1)(2n + 1)$ for all natural numbers $n$ by using the mathematical induction.',
+    animatedProofNumber: 11,
   },
   {
     id: 'pq-c2-d-12',
@@ -1502,6 +1507,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 12,
     questionText:
       'Show by the principle of mathematical induction that $2^{2n-1} + 5^{2n-1}$ is divisible by $7$ for all natural numbers $n$.',
+    animatedProofNumber: 12,
   },
   {
     id: 'pq-c2-d-13',
@@ -1512,6 +1518,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 13,
     questionText:
       'Use the mathematical induction principle to prove that $3^n - 1$ is divisible by $2$ for all natural numbers $n$.',
+    animatedProofNumber: 13,
   },
   {
     id: 'pq-c2-d-14',
@@ -1522,6 +1529,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 14,
     questionText:
       'Use the mathematical induction principle to prove that $n! > 3^n$ for all natural numbers $n \\ge 7$.',
+    animatedProofNumber: 14,
   },
   {
     id: 'pq-c2-d-15',

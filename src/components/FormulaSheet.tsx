@@ -101,15 +101,26 @@ export default function FormulaSheet() {
                 key={term}
                 type="button"
                 onClick={() => { setSearchQuery(term); setSelectedChapterId('all'); }}
-                className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                className="px-2.5 min-h-[30px] bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
               >
                 {term === 'Sum' ? 'Summations' : term === 'Volume' ? 'Volumes' : term}
               </button>
             ))}
           </div>
-          <span className="text-xs text-slate-400 dark:text-slate-500 tabular-nums">
-            {filteredFormulas.length} {filteredFormulas.length === 1 ? 'formula' : 'formulas'}
-          </span>
+          <div className="flex items-center gap-3 ml-auto">
+            {(searchQuery !== '' || selectedChapterId !== 'all') && (
+              <button
+                type="button"
+                onClick={() => { setSearchQuery(''); setSelectedChapterId('all'); }}
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded px-1"
+              >
+                Clear filters
+              </button>
+            )}
+            <span className="text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+              {filteredFormulas.length} {filteredFormulas.length === 1 ? 'formula' : 'formulas'}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -130,7 +141,7 @@ export default function FormulaSheet() {
                     type="button"
                     onClick={() => handleCopyLatex(formula.latex, formula.id)}
                     aria-label={`Copy LaTeX for ${formula.name}`}
-                    className="inline-flex items-center gap-1 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg text-[11px] font-medium transition-all opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 min-h-[32px] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg text-[11px] font-medium transition-all opacity-80 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 cursor-pointer shrink-0 whitespace-nowrap"
                     title="Copy LaTeX source"
                   >
                     {copiedId === formula.id ? (
@@ -157,16 +168,27 @@ export default function FormulaSheet() {
               </div>
 
               {/* Centered LaTeX expression equation card */}
-              <div className="px-3 py-2.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 rounded-xl min-h-[56px] w-full flex items-center justify-center overflow-hidden">
+              <div className="px-3 py-2.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 rounded-xl min-h-[56px] w-full flex items-center justify-center overflow-x-auto scrollbar-none">
                 <Latex block={true} text={formula.latex} />
               </div>
             </div>
           ))
         ) : (
-          <div className="col-span-2 text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800">
-            <Hash className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">No formula matches found</p>
-            <p className="text-xs text-slate-400 mt-0.5">Try altering your search keywords or chapter filters.</p>
+          <div className="col-span-full text-center py-12 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+            <Hash className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
+            <div>
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">No formula matches found</p>
+              <p className="text-xs text-slate-400 mt-0.5">Try altering your search keywords or chapter filters.</p>
+            </div>
+            {(searchQuery !== '' || selectedChapterId !== 'all') && (
+              <button
+                type="button"
+                onClick={() => { setSearchQuery(''); setSelectedChapterId('all'); }}
+                className="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+              >
+                Reset Filters
+              </button>
+            )}
           </div>
         )}
       </div>

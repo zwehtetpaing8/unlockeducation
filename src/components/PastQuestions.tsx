@@ -25,6 +25,7 @@ import { ch2SectionC2024Solutions } from '../data/ch2SectionC2024Solutions';
 import { ch2SectionC2025Solutions } from '../data/ch2SectionC2025Solutions';
 import { ch2SectionC2026Solutions } from '../data/ch2SectionC2026Solutions';
 import { ch2SectionD2024Solutions } from '../data/ch2SectionD2024Solutions';
+import { ch2SectionD2025Solutions } from '../data/ch2SectionD2025Solutions';
 import WhiteboardModal, {
   parseMarkdownToWhiteboardSteps,
   WhiteboardStep,
@@ -40,7 +41,10 @@ const ch2SectionCSolutions = [
   ...ch2SectionC2025Solutions,
   ...ch2SectionC2026Solutions,
 ];
-const ch2SectionDSolutions = [...ch2SectionD2024Solutions];
+const ch2SectionDSolutions = [
+  ...ch2SectionD2024Solutions,
+  ...ch2SectionD2025Solutions,
+];
 
 interface ActiveWhiteboard {
   groupQuestions: PastQuestion[];
@@ -281,10 +285,21 @@ export default function PastQuestions() {
         }))
       : undefined;
 
+  const toggleGroupSolutions = (groupQuestions: PastQuestion[]) => {
+    const allOpen = groupQuestions.every((q) => revealedSolutions[q.id]);
+    setRevealedSolutions((prev) => {
+      const next = { ...prev };
+      for (const q of groupQuestions) {
+        next[q.id] = !allOpen;
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="space-y-5">
       {/* Control Panel: Mode Switcher + Search + Chapter / Section / Year Filters */}
-      <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
+      <div className="print:hidden bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4">
         {/* Row 1: Display Mode Switcher & Summary */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-100 dark:border-slate-800">
           <div className="space-y-0.5">
@@ -503,7 +518,7 @@ export default function PastQuestions() {
                   {/* Exam Section Header */}
                   <div className="px-5 sm:px-6 py-4 bg-slate-50/90 dark:bg-slate-950/60 border-b border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="space-y-0.5">
-                      <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                         Chapter {group.chapterId}: {group.chapterTitle}
                       </div>
                       <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
@@ -570,16 +585,41 @@ export default function PastQuestions() {
             // ===============================================================
             // MODE 2: WITH SOLUTIONS — Interactive MCQs + Classroom Whiteboard Animations
             // ===============================================================
+            const allGroupSolutionsOpen =
+              group.questions.length > 0 &&
+              group.questions.every((q) => revealedSolutions[q.id]);
+
             return (
               <section key={group.key} className="space-y-3.5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 px-1">
-                  <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
-                    Chapter {group.chapterId}: {group.chapterTitle} · {meta.label}
-                  </h3>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                    {meta.marks} · {group.questions.length}{' '}
-                    {group.questions.length === 1 ? 'solution' : 'solutions'}
-                  </span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                  <div className="space-y-0.5">
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      Chapter {group.chapterId}: {group.chapterTitle} · {meta.label}
+                    </h3>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums block">
+                      {meta.marks} · {group.questions.length}{' '}
+                      {group.questions.length === 1 ? 'solution' : 'solutions'}
+                    </span>
+                  </div>
+                  {group.questions.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => toggleGroupSolutions(group.questions)}
+                      className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 min-h-[34px] rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                    >
+                      {allGroupSolutionsOpen ? (
+                        <>
+                          <ChevronUp className="w-3.5 h-3.5" />
+                          <span>Collapse All</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="w-3.5 h-3.5" />
+                          <span>Expand All</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -662,15 +702,21 @@ export default function PastQuestions() {
                                   >
                                     {optionLabel}
                                   </span>
-                                  <span className="flex-1 min-w-0">
+                                  <span className="flex-1 min-w-0 overflow-x-auto scrollbar-none">
                                     <Latex text={optionText} />
                                   </span>
 
                                   {isAnswered && isThisCorrect && (
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">
+                                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                                      <span>Correct</span>
+                                    </span>
                                   )}
                                   {isAnswered && isSelected && !isThisCorrect && (
-                                    <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 dark:text-rose-300 shrink-0">
+                                      <XCircle className="w-4 h-4 shrink-0" />
+                                      <span>Incorrect</span>
+                                    </span>
                                   )}
                                 </button>
                               );
@@ -710,6 +756,7 @@ export default function PastQuestions() {
 
                             <button
                               type="button"
+                              aria-expanded={isSolutionOpen}
                               onClick={() => toggleSolution(q.id)}
                               className="inline-flex items-center justify-center gap-1 px-3 min-h-[40px] sm:min-h-[36px] rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 sm:bg-transparent hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                             >
@@ -745,9 +792,9 @@ export default function PastQuestions() {
                         {/* Inline Expanded Solution Box */}
                         {isSolutionOpen && (
                           <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-2.5">
-                            <div className="flex items-center gap-1.5 text-xs font-bold font-mono text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
+                            <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
                               <BookOpen className="w-3.5 h-3.5" />
-                              Solution
+                              Worked Solution
                             </div>
                             {animatedProof ? (
                               <div className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed overflow-x-auto">
@@ -801,7 +848,7 @@ export default function PastQuestions() {
                 <button
                   type="button"
                   onClick={() => setDisplayMode('questions-only')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   View Questions Only ({matchingQuestionsOnlyCount})
@@ -809,7 +856,7 @@ export default function PastQuestions() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                 >
                   Show All Available Solutions ({totalSolvedCount})
                 </button>
@@ -827,7 +874,7 @@ export default function PastQuestions() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="mt-2 inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                 >
                   Reset All Filters
                 </button>
