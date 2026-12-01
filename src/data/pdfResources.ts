@@ -1,4 +1,4 @@
-export type PdfCategory = 'questions' | 'solutions';
+export type PdfCategory = 'questions' | 'solutions' | 'notes';
 
 export interface PdfResource {
   id: string;
@@ -207,6 +207,33 @@ export const pdfResources: PdfResource[] = [
       '/papers/ch2/sec-d-2025-sol/page-11.png',
       '/papers/ch2/sec-d-2025-sol/page-12.png',
       '/papers/ch2/sec-d-2025-sol/page-13.png',
+    ],
+    available: true,
+  },
+  {
+    id: 'ch9-extreme-values',
+    chapterId: 9,
+    chapterTitle: 'Application of Differentiation',
+    category: 'notes',
+    fileName: 'G12 Ch9 Extreme Values of Functions and How to Find Them',
+    description: 'Chapter 9: Application of Differentiation — Extreme Values of Functions (Global & Local Extrema, Critical Points, Closed Interval Method, Examples & Exercise 9.2)',
+    pdfUrl: '/assets/aistudio/Extreme_Values_of_Functions___PDF_Print_925b3be5.pdf',
+    downloadName: 'G12 Ch9 Extreme Values of Functions and How to Find Them.pdf',
+    pageCount: 13,
+    pages: [
+      '/papers/ch9/extreme-values/page-1.png',
+      '/papers/ch9/extreme-values/page-2.png',
+      '/papers/ch9/extreme-values/page-3.png',
+      '/papers/ch9/extreme-values/page-4.png',
+      '/papers/ch9/extreme-values/page-5.png',
+      '/papers/ch9/extreme-values/page-6.png',
+      '/papers/ch9/extreme-values/page-7.png',
+      '/papers/ch9/extreme-values/page-8.png',
+      '/papers/ch9/extreme-values/page-9.png',
+      '/papers/ch9/extreme-values/page-10.png',
+      '/papers/ch9/extreme-values/page-11.png',
+      '/papers/ch9/extreme-values/page-12.png',
+      '/papers/ch9/extreme-values/page-13.png',
     ],
     available: true,
   },

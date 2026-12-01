@@ -227,13 +227,13 @@ export default function PdfLibrary() {
               PDF Files
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              Grade 12 Past Papers · {filteredFiles.length}{' '}
+              Grade 12 Study Files & Past Papers · {filteredFiles.length}{' '}
               {filteredFiles.length === 1 ? 'file' : 'files'}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 sm:inline-flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl w-full sm:w-auto">
-            {(['all', 'questions', 'solutions'] as const).map((cat) => (
+          <div className="grid grid-cols-2 sm:inline-flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl w-full sm:w-auto gap-0.5 sm:gap-0">
+            {(['all', 'notes', 'questions', 'solutions'] as const).map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -244,7 +244,13 @@ export default function PdfLibrary() {
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
-                {cat === 'all' ? 'All Files' : cat === 'questions' ? 'Questions' : 'Solutions'}
+                {cat === 'all'
+                  ? 'All Files'
+                  : cat === 'notes'
+                  ? 'Notes'
+                  : cat === 'questions'
+                  ? 'Questions'
+                  : 'Solutions'}
               </button>
             ))}
           </div>
@@ -326,7 +332,13 @@ export default function PdfLibrary() {
                     <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 flex-wrap tabular-nums">
                       <span>Ch {file.chapterId}: {file.chapterTitle}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{file.category === 'questions' ? 'Questions Only' : 'Solutions'}</span>
+                      <span>
+                        {file.category === 'questions'
+                          ? 'Questions Only'
+                          : file.category === 'notes'
+                          ? 'Lesson Notes'
+                          : 'Solutions'}
+                      </span>
                       {file.available ? (
                         <>
                           <span aria-hidden="true">·</span>
