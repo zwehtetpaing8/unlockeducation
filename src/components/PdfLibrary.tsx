@@ -156,7 +156,7 @@ export default function PdfLibrary() {
                   </div>
                 ) : (
                   <img
-                    src={pageUrl}
+                    src={`${pageUrl}?v=hd2`}
                     alt={`${viewingPdf.fileName} - Page ${idx + 1}`}
                     loading={idx <= 1 ? 'eager' : 'lazy'}
                     referrerPolicy="no-referrer"

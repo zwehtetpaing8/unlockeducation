@@ -1560,6 +1560,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 17,
     questionText:
       'Use the mathematical induction principle to prove that $4n < 2^n$ for all natural numbers $n \\ge 5$.',
+    animatedProofNumber: 17,
   },
   {
     id: 'pq-c2-d-18',
@@ -1570,6 +1571,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 18,
     questionText:
       'Prove that $1^2 - 2^2 + 3^2 - 4^2 + \\cdots + (-1)^{n-1}n^2 = (-1)^{n-1}\\dfrac{n(n + 1)}{2}$ by using the mathematical induction principle for all natural numbers $n$.',
+    animatedProofNumber: 18,
   },
   {
     id: 'pq-c2-d-19',
@@ -1580,6 +1582,7 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 19,
     questionText:
       'Use the mathematical induction principle to prove that $x^{2n} - y^{2n}$ is divisible by $x + y$ for all natural numbers $n$.',
+    animatedProofNumber: 19,
   },
   {
     id: 'pq-c2-d-20',
@@ -1590,5 +1593,6 @@ Its real part is negative ($-16 < 0$) and its imaginary part is positive ($11 > 
     questionNumber: 20,
     questionText:
       'Prove that $4n < n^2 - 5$ for all natural numbers $n \\ge 6$ by using the mathematical induction.',
+    animatedProofNumber: 20,
   },
 ];

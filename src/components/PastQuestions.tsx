@@ -26,6 +26,7 @@ import { ch2SectionC2025Solutions } from '../data/ch2SectionC2025Solutions';
 import { ch2SectionC2026Solutions } from '../data/ch2SectionC2026Solutions';
 import { ch2SectionD2024Solutions } from '../data/ch2SectionD2024Solutions';
 import { ch2SectionD2025Solutions } from '../data/ch2SectionD2025Solutions';
+import { ch2SectionD2026Solutions } from '../data/ch2SectionD2026Solutions';
 import WhiteboardModal, {
   parseMarkdownToWhiteboardSteps,
   WhiteboardStep,
@@ -44,6 +45,7 @@ const ch2SectionCSolutions = [
 const ch2SectionDSolutions = [
   ...ch2SectionD2024Solutions,
   ...ch2SectionD2025Solutions,
+  ...ch2SectionD2026Solutions,
 ];
 
 interface ActiveWhiteboard {
