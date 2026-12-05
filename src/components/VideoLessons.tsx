@@ -202,12 +202,12 @@ export default function VideoLessons({
       .join(', ');
 
     return (
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-8 md:p-10 text-center space-y-5 shadow-xs">
-        <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl p-8 md:p-10 text-center space-y-5">
+        <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto">
           <ListVideo className="w-6 h-6" />
         </div>
         <div className="space-y-1.5 max-w-md mx-auto">
-          <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white">
+          <h3 className="font-display font-semibold text-base md:text-lg text-slate-950 dark:text-white tracking-[-0.015em]">
             Chapter {chapterId} Video Lessons Coming Soon
           </h3>
           <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -267,9 +267,9 @@ export default function VideoLessons({
       {/* Full-Page Header & Playlist Selector */}
       {!isChapterScoped && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200/90 dark:border-slate-800/80">
             <div className="space-y-1">
-              <h2 className="font-display font-bold text-xl md:text-2xl text-slate-900 dark:text-white tracking-tight">
+              <h2 className="font-display font-semibold text-2xl md:text-3xl text-slate-950 dark:text-white tracking-[-0.02em]">
                 Video Lessons
               </h2>
               <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400">
@@ -327,17 +327,17 @@ export default function VideoLessons({
                     setHasUserPickedVideo(false);
                     setSearchQuery('');
                   }}
-                  className={`inline-flex items-center gap-2 px-3.5 min-h-[38px] rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+                  className={`inline-flex items-center gap-2 px-3.5 min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-2xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950'
+                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`text-[11px] font-mono tabular-nums ${
                       isSelected
-                        ? 'text-indigo-100'
+                        ? 'text-slate-300 dark:text-slate-600'
                         : 'text-slate-400 dark:text-slate-500'
                     }`}
                   >
@@ -354,7 +354,7 @@ export default function VideoLessons({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Zone 1: Active Video Player + Lesson Details (8 cols) */}
         <div ref={playerContainerRef} className="lg:col-span-8 space-y-3.5 min-w-0">
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-200/90 dark:border-slate-800">
             <iframe
               key={`${activeVideo.id}-${activeCollection.id}`}
               src={embedSrc}
@@ -367,7 +367,7 @@ export default function VideoLessons({
           </div>
 
           {/* Lesson Title, Metadata & Controls */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-4 md:p-5 space-y-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 md:p-5 space-y-4">
             <div className="space-y-1.5">
               <div className="text-xs font-medium text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
                 <span className="font-semibold text-indigo-600 dark:text-indigo-400">
@@ -385,7 +385,7 @@ export default function VideoLessons({
                 )}
               </div>
 
-              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white leading-snug">
+              <h3 className="font-display font-semibold text-base md:text-lg text-slate-950 dark:text-white leading-snug tracking-[-0.01em]">
                 {activeVideo.title}
               </h3>
             </div>
@@ -454,11 +454,11 @@ export default function VideoLessons({
         </div>
 
         {/* Zone 2: Playlist Queue Sidebar (4 cols) */}
-        <aside className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col max-h-[600px]">
+        <aside className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl overflow-hidden flex flex-col max-h-[600px]">
           <div className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 space-y-2.5 shrink-0">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white truncate">
+                <h4 className="font-display font-semibold text-sm text-slate-950 dark:text-white truncate">
                   {activeCollection.label} Queue
                 </h4>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">

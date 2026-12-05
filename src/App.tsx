@@ -441,11 +441,11 @@ export default function App() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22 }}
               >
-                <div className="mb-6 space-y-1">
-                  <h2 className="font-display font-bold text-xl md:text-2xl text-slate-900 dark:text-white tracking-tight">
+                <div className="mb-6 pb-4 border-b border-slate-200/90 dark:border-slate-800/80 space-y-1">
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-slate-950 dark:text-white tracking-[-0.02em]">
                     Unlock Education Formulas
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                     Master formula registry cheat sheet with copyable LaTeX sources.
                   </p>
                 </div>
@@ -461,23 +461,23 @@ export default function App() {
                 className="space-y-5"
               >
                 {/* Unified Exams Hub Sub-Navigation */}
-                <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1 border-b border-slate-200/70 dark:border-slate-800/70">
-                  <div>
-                    <h2 className="font-display font-bold text-lg md:text-xl text-slate-900 dark:text-white tracking-tight">
+                <div className="print:hidden flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-200/90 dark:border-slate-800/80">
+                  <div className="space-y-1">
+                    <h2 className="font-display font-semibold text-2xl md:text-3xl text-slate-950 dark:text-white tracking-[-0.02em]">
                       Exams & Past Papers
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                       Interactive past questions and downloadable PDF solution sets.
                     </p>
                   </div>
-                  <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-xl w-full sm:w-auto shrink-0">
+                  <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl w-full sm:w-auto shrink-0">
                     <button
                       type="button"
                       onClick={() => setActiveView('past-questions')}
-                      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+                      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                         activeView === 'past-questions'
-                          ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs font-bold'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                          ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-semibold'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
                       <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -486,10 +486,10 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setActiveView('pdfs')}
-                      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+                      className={`inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                         activeView === 'pdfs'
-                          ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs font-bold'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                          ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-semibold'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
                       <Download className="w-3.5 h-3.5 shrink-0" />
@@ -795,16 +795,16 @@ export default function App() {
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.95, opacity: 0, y: 15 }}
                 transition={{ type: 'spring', duration: 0.3 }}
-                className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-6 relative overflow-hidden pointer-events-auto"
+                className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xl p-6 relative overflow-hidden pointer-events-auto"
               >
                 {/* Header */}
                 <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl">
+                    <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-lg">
                       <Bug className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">
+                      <h3 className="font-display font-semibold text-base text-slate-950 dark:text-white tracking-[-0.01em]">
                         Report a Bug / Feedback
                       </h3>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
@@ -923,53 +923,52 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Floating Action Button for Formulas - Removed in favor of bottom nav */}
-      <AnimatePresence>
-        {false && (
-          <motion.button
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setActiveView('formulas')}
-            className="print:hidden md:hidden fixed bottom-24 right-6 z-50 bg-indigo-600 text-white p-4 rounded-full shadow-lg shadow-indigo-500/30 flex items-center justify-center"
-            title="Formulas sheet"
-          >
-            <Calculator className="w-6 h-6" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile Bottom Navigation Bar - Minimalist Sliding Pill (5 Clean Tabs) */}
-      <div className="print:hidden md:hidden fixed bottom-3 inset-x-3 z-50 max-w-[420px] mx-auto" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <nav aria-label="Mobile navigation" className="relative bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-[0_10px_30px_rgba(15,23,42,0.10)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] rounded-2xl p-1.5 flex items-center justify-between">
-          
+      {/* Mobile Bottom Navigation Bar — Crisp Edge-to-Edge Editorial Dock */}
+      <nav
+        aria-label="Mobile navigation"
+        className="print:hidden md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800/90"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="max-w-lg mx-auto grid grid-cols-5 h-[56px]">
           <button
             type="button"
             onClick={() => setActiveView('home')}
-            className={`relative z-10 flex flex-col items-center justify-center w-1/5 min-h-[46px] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-              activeView === 'home' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            aria-current={activeView === 'home' ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+              activeView === 'home'
+                ? 'text-slate-950 dark:text-white'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             {activeView === 'home' && (
-              <motion.div layoutId="navPill" className="absolute inset-0 bg-indigo-50 dark:bg-indigo-500/20 rounded-xl -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              <motion.span
+                layoutId="mobileNavIndicator"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
+              />
             )}
-            <Home className="w-[18px] h-[18px] mb-0.5" />
+            <Home className="w-[18px] h-[18px]" strokeWidth={activeView === 'home' ? 2.25 : 1.75} />
             <span className="text-[10px] font-semibold tracking-tight">Home</span>
           </button>
-          
+
           <button
             type="button"
             onClick={() => setActiveView('syllabus')}
-            className={`relative z-10 flex flex-col items-center justify-center w-1/5 min-h-[46px] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-              activeView === 'syllabus' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            aria-current={activeView === 'syllabus' ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+              activeView === 'syllabus'
+                ? 'text-slate-950 dark:text-white'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             {activeView === 'syllabus' && (
-              <motion.div layoutId="navPill" className="absolute inset-0 bg-indigo-50 dark:bg-indigo-500/20 rounded-xl -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              <motion.span
+                layoutId="mobileNavIndicator"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
+              />
             )}
-            <BookOpen className="w-[18px] h-[18px] mb-0.5" />
+            <BookOpen className="w-[18px] h-[18px]" strokeWidth={activeView === 'syllabus' ? 2.25 : 1.75} />
             <span className="text-[10px] font-semibold tracking-tight">Learn</span>
           </button>
 
@@ -979,46 +978,67 @@ export default function App() {
               setVideoNavTarget({});
               setActiveView('videos');
             }}
-            className={`relative z-10 flex flex-col items-center justify-center w-1/5 min-h-[46px] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-              activeView === 'videos' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            aria-current={activeView === 'videos' ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+              activeView === 'videos'
+                ? 'text-slate-950 dark:text-white'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             {activeView === 'videos' && (
-              <motion.div layoutId="navPill" className="absolute inset-0 bg-indigo-50 dark:bg-indigo-500/20 rounded-xl -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              <motion.span
+                layoutId="mobileNavIndicator"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
+              />
             )}
-            <PlayCircle className="w-[18px] h-[18px] mb-0.5" />
+            <PlayCircle className="w-[18px] h-[18px]" strokeWidth={activeView === 'videos' ? 2.25 : 1.75} />
             <span className="text-[10px] font-semibold tracking-tight">Videos</span>
           </button>
-          
+
           <button
             type="button"
             onClick={() => setActiveView('formulas')}
-            className={`relative z-10 flex flex-col items-center justify-center w-1/5 min-h-[46px] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-              activeView === 'formulas' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            aria-current={activeView === 'formulas' ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+              activeView === 'formulas'
+                ? 'text-slate-950 dark:text-white'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             {activeView === 'formulas' && (
-              <motion.div layoutId="navPill" className="absolute inset-0 bg-indigo-50 dark:bg-indigo-500/20 rounded-xl -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              <motion.span
+                layoutId="mobileNavIndicator"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
+              />
             )}
-            <Calculator className="w-[18px] h-[18px] mb-0.5" />
+            <Calculator className="w-[18px] h-[18px]" strokeWidth={activeView === 'formulas' ? 2.25 : 1.75} />
             <span className="text-[10px] font-semibold tracking-tight">Formulas</span>
           </button>
-          
+
           <button
             type="button"
             onClick={() => setActiveView(lastExamsView)}
-            className={`relative z-10 flex flex-col items-center justify-center w-1/5 min-h-[46px] rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-              activeView === 'past-questions' || activeView === 'pdfs' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            aria-current={activeView === 'past-questions' || activeView === 'pdfs' ? 'page' : undefined}
+            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+              activeView === 'past-questions' || activeView === 'pdfs'
+                ? 'text-slate-950 dark:text-white'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
             {(activeView === 'past-questions' || activeView === 'pdfs') && (
-              <motion.div layoutId="navPill" className="absolute inset-0 bg-indigo-50 dark:bg-indigo-500/20 rounded-xl -z-10" transition={{ type: "spring", stiffness: 350, damping: 30 }} />
+              <motion.span
+                layoutId="mobileNavIndicator"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
+              />
             )}
-            <FileText className="w-[18px] h-[18px] mb-0.5" />
+            <FileText className="w-[18px] h-[18px]" strokeWidth={activeView === 'past-questions' || activeView === 'pdfs' ? 2.25 : 1.75} />
             <span className="text-[10px] font-semibold tracking-tight">Exams</span>
           </button>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </div>
   );
 }

@@ -261,14 +261,14 @@ export default function ChapterDetails({
         {chapterPdfs.length > 0 && (
           <section className="space-y-3">
             <div className="flex items-baseline justify-between gap-2">
-              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white">
+              <h3 className="font-display font-semibold text-base md:text-lg text-slate-950 dark:text-white tracking-[-0.015em]">
                 Chapter {chapter.id} Study PDFs
               </h3>
               <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 {chapterPdfs.length} {chapterPdfs.length === 1 ? "file" : "files"} available
               </span>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80 overflow-hidden shadow-2xs">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80 overflow-hidden">
               {chapterPdfs.map((pdf) => {
                 const catLabel =
                   pdf.category === "notes"
@@ -282,7 +282,7 @@ export default function ChapterDetails({
                     className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                   >
                     <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                      <div className="w-12 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 overflow-hidden shrink-0 flex items-center justify-center">
+                      <div className="w-12 h-16 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 overflow-hidden shrink-0 flex items-center justify-center">
                         {pdf.pages[0] ? (
                           <img
                             src={`${pdf.pages[0]}?v=hd2`}
@@ -296,7 +296,7 @@ export default function ChapterDetails({
                         )}
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white leading-snug">
+                        <h4 className="font-display font-semibold text-sm text-slate-950 dark:text-white leading-snug">
                           {pdf.fileName}
                         </h4>
                         <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -335,7 +335,7 @@ export default function ChapterDetails({
         {chapterVideoCount > 0 && (
           <section className="space-y-3">
             <div className="flex items-baseline justify-between gap-2">
-              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white">
+              <h3 className="font-display font-semibold text-base md:text-lg text-slate-950 dark:text-white tracking-[-0.015em]">
                 Chapter {chapter.id} Video Lessons
               </h3>
               <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -351,7 +351,7 @@ export default function ChapterDetails({
         )}
 
         {/* Clean Editorial Status Card for Upcoming Interactive Notes */}
-        <div className="bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 shadow-2xs p-6 md:p-8 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 p-6 md:p-8 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4 max-w-2xl">
             <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" />
@@ -360,7 +360,7 @@ export default function ChapterDetails({
               <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
                 Interactive Syllabus Notes · In Progress
               </p>
-              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white tracking-tight">
+              <h3 className="font-display font-semibold text-base md:text-lg text-slate-950 dark:text-white tracking-[-0.015em]">
                 Chapter {chapter.id} သင်ခန်းစာအပြည့်အစုံ မကြာမီထွက်ရှိပါမည်
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -481,11 +481,11 @@ export default function ChapterDetails({
       </header>
 
       {![1, 2, 3, 4, 5].includes(chapter.id) ? (
-        <div className="flex flex-col items-center justify-center p-10 sm:p-12 mt-6 bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/60 text-center">
-          <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl flex items-center justify-center mb-5">
+        <div className="flex flex-col items-center justify-center p-10 sm:p-12 mt-6 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200/90 dark:border-slate-800 text-center">
+          <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl flex items-center justify-center mb-5">
             <BookOpen className="w-7 h-7 text-indigo-600 dark:text-indigo-400" />
           </div>
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2.5 tracking-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-semibold text-slate-950 dark:text-slate-100 mb-2.5 tracking-[-0.015em]">
             Coming Soon
           </h3>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
@@ -576,7 +576,7 @@ export default function ChapterDetails({
             {activeTab === "study" && (
               <div className="space-y-4">
                 {/* View Mode Switcher */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/50 p-3 sm:p-3.5 rounded-2xl border border-slate-200/60 dark:border-slate-800/50">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/50 p-3 sm:p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
                   <div className="space-y-0.5">
                     <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
                       Reading Preference
@@ -616,7 +616,7 @@ export default function ChapterDetails({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Desktop Side Table of Contents Outline */}
                   {!isReadingMode && (
-                  <div className="print:hidden lg:col-span-3 hidden lg:flex flex-col gap-2 p-4 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800/60 rounded-2xl shadow-sm lg:sticky lg:top-20">
+                  <div className="print:hidden lg:col-span-3 hidden lg:flex flex-col gap-2 p-4 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl lg:sticky lg:top-20">
                     <h3 className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 px-1 tabular-nums">
                       {viewMode === "full"
                         ? "Jump to Section"
@@ -731,7 +731,7 @@ export default function ChapterDetails({
                           <div
                             role="listbox"
                             aria-label="Chapter sections"
-                            className="absolute left-0 right-0 top-full mt-2 p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl z-30 max-h-[340px] overflow-y-auto space-y-1"
+                            className="absolute left-0 right-0 top-full mt-2 p-2 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-lg z-30 max-h-[340px] overflow-y-auto space-y-1"
                           >
                             {sections.map((sec, idx) => {
                               const isActive = idx === activeSectionIndex;
@@ -803,14 +803,14 @@ export default function ChapterDetails({
                         <div
                           key={idx}
                           id={`section-${idx}`}
-                          className="bg-white dark:bg-slate-900 p-5 sm:p-6 md:p-8 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 shadow-sm space-y-5 scroll-mt-20"
+                          className="bg-white dark:bg-slate-900 p-5 sm:p-6 md:p-8 rounded-xl border border-slate-200/90 dark:border-slate-800 space-y-5 scroll-mt-20"
                         >
                           {/* Section Title */}
                           <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
                             <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums mb-1">
                               Section {idx + 1} of {sections.length}
                             </div>
-                            <h3 className="font-display font-bold text-base md:text-xl text-slate-900 dark:text-white leading-tight">
+                            <h3 className="font-display font-semibold text-base md:text-xl text-slate-950 dark:text-white leading-tight tracking-[-0.015em]">
                               <Latex text={section.title} />
                             </h3>
                           </div>
@@ -823,7 +823,7 @@ export default function ChapterDetails({
                       ))}
 
                       {/* Full Reading End Action cards */}
-                      <div className="print:hidden bg-slate-50 dark:bg-slate-900/60 p-5 sm:p-6 rounded-2xl border border-slate-200/70 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                      <div className="print:hidden bg-slate-50 dark:bg-slate-900/60 p-5 sm:p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="space-y-1 text-center sm:text-left">
                           <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
                             Completed Chapter {chapter.id}
@@ -862,13 +862,13 @@ export default function ChapterDetails({
                       </div>
                     </div>
 
-                    <div className={`bg-white dark:bg-slate-900 p-5 sm:p-6 md:p-8 rounded-2xl border border-slate-200/70 dark:border-slate-800/80 shadow-sm space-y-5 ${viewMode === "sections" ? "block print:hidden" : "hidden"}`}>
+                    <div className={`bg-white dark:bg-slate-900 p-5 sm:p-6 md:p-8 rounded-xl border border-slate-200/90 dark:border-slate-800 space-y-5 ${viewMode === "sections" ? "block print:hidden" : "hidden"}`}>
                       {/* Active Section title */}
                       <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
                         <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums mb-1">
                           Section {activeSectionIndex + 1} of {sections.length}
                         </div>
-                        <h3 className="font-display font-bold text-base md:text-xl text-slate-900 dark:text-white leading-tight">
+                        <h3 className="font-display font-semibold text-base md:text-xl text-slate-950 dark:text-white leading-tight tracking-[-0.015em]">
                           <Latex text={activeSection.title} />
                         </h3>
                       </div>
@@ -939,17 +939,17 @@ export default function ChapterDetails({
                 {chapter.formulas.map((f) => (
                   <div
                     key={f.id}
-                    className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/80 shadow-sm space-y-3 flex flex-col justify-between overflow-hidden min-w-0"
+                    className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 space-y-3 flex flex-col justify-between overflow-hidden min-w-0"
                   >
                     <div>
-                      <h4 className="font-display font-bold text-slate-800 dark:text-slate-200 text-xs md:text-sm">
+                      <h4 className="font-display font-semibold text-slate-950 dark:text-slate-100 text-sm tracking-[-0.01em]">
                         {f.name}
                       </h4>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                         <Latex text={f.description} />
                       </div>
                     </div>
-                    <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 rounded-xl min-h-[50px] w-full flex items-center justify-center overflow-hidden">
+                    <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 rounded-lg min-h-[50px] w-full flex items-center justify-center overflow-hidden">
                       <Latex block={true} text={f.latex} />
                     </div>
                   </div>
@@ -959,11 +959,11 @@ export default function ChapterDetails({
 
             {activeTab === "visualizer" && (
               chapter.id === 4 ? (
-                <div className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-sm rounded-2xl p-10 flex flex-col items-center justify-center text-center space-y-4">
-                  <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-1">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl p-10 flex flex-col items-center justify-center text-center space-y-4">
+                  <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-1">
                     <Clock className="w-7 h-7" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-slate-800 dark:text-slate-100">Coming Soon</h3>
+                  <h3 className="font-display font-semibold text-xl text-slate-950 dark:text-slate-100 tracking-[-0.015em]">Coming Soon</h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
                     We are currently preparing the interactive content, visualizers, and exercises for Vector Algebra. Please check back later!
                   </p>
@@ -975,11 +975,11 @@ export default function ChapterDetails({
 
             {activeTab === "quiz" && (
               chapter.id === 4 ? (
-                <div className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-sm rounded-2xl p-10 flex flex-col items-center justify-center text-center space-y-4">
-                  <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-1">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl p-10 flex flex-col items-center justify-center text-center space-y-4">
+                  <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-1">
                     <Clock className="w-7 h-7" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-slate-800 dark:text-slate-100">Coming Soon</h3>
+                  <h3 className="font-display font-semibold text-xl text-slate-950 dark:text-slate-100 tracking-[-0.015em]">Coming Soon</h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
                     We are currently preparing the interactive content, visualizers, and exercises for Vector Algebra. Please check back later!
                   </p>
