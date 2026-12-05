@@ -6,6 +6,7 @@ import Visualizer from "./Visualizers";
 import PracticeQuiz from "./PracticeQuiz";
 import VideoLessons from "./VideoLessons";
 import { useYoutubeVideos, getChapterPlaylist } from "../data/youtubeVideos";
+import { pdfResources } from "../data/pdfResources";
 import { motion, AnimatePresence } from "motion/react";
 import {
   BookOpen,
@@ -18,14 +19,16 @@ import {
   ChevronDown,
   List,
   Check,
-  Hourglass,
-  Sparkles,
   GraduationCap,
   PlayCircle,
   X,
   Maximize,
   Minimize,
   Menu,
+  FileText,
+  Download,
+  Eye,
+  Clock,
 } from "lucide-react";
 
 interface ChapterDetailsProps {
@@ -38,6 +41,7 @@ interface ChapterDetailsProps {
   onToggleReadingMode?: () => void;
   onOpenChapterMenu?: () => void;
   onNavigateToVideos?: () => void;
+  onOpenPdf?: (pdfId: string) => void;
 }
 
 interface ContentSection {
@@ -118,6 +122,7 @@ export default function ChapterDetails({
   onToggleReadingMode,
   onOpenChapterMenu,
   onNavigateToVideos,
+  onOpenPdf,
 }: ChapterDetailsProps) {
   const [activeTab, setActiveTab] = useState<
     "study" | "formulas" | "visualizer" | "quiz" | "videos"
@@ -125,11 +130,32 @@ export default function ChapterDetails({
   const { library: youtubeLibrary } = useYoutubeVideos();
   const chapterPlaylist = getChapterPlaylist(youtubeLibrary, chapter.id);
   const chapterVideoCount = chapterPlaylist?.videos.length || 0;
+  const chapterPdfs = pdfResources.filter(
+    (p) => p.chapterId === chapter.id && p.available
+  );
   const [activeSectionIndex, setActiveSectionIndex] = useState<number>(0);
   const [isMobileOutlineOpen, setIsMobileOutlineOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"sections" | "full">("sections");
+  const [readProgress, setReadProgress] = useState(0);
 
-    // Reset active section and tab whenever the chapter selection changes
+  // Track vertical reading progress on study tab
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setReadProgress(0);
+      } else {
+        setReadProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    return () => window.removeEventListener("scroll", updateProgress);
+  }, [chapter.id, activeTab, activeSectionIndex, viewMode]);
+
+  // Reset active section and tab whenever the chapter selection changes
   useEffect(() => {
     setActiveSectionIndex(0);
     setActiveTab("study");
@@ -190,24 +216,29 @@ export default function ChapterDetails({
   if (!isPublished) {
     return (
       <div className="space-y-6">
-        {/* Chapter Overview Hero Header card */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-800">
-          <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-6 w-72 h-72 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 transform -translate-x-12 translate-y-6 w-72 h-72 rounded-full bg-violet-500/10 blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-4">
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-indigo-300">
-                <span className="font-mono font-bold text-amber-300">Chapter {chapter.id}</span>
-                <span className="opacity-40" aria-hidden="true">·</span>
-                <span className="text-slate-300 font-medium">Unlock Education Math Syllabus</span>
+        {/* Open-Canvas Editorial Chapter Header (Upcoming / Resources Live) */}
+        <header className="pt-1 pb-6 md:pb-7 border-b border-slate-200/90 dark:border-slate-800/80">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
+                  Chapter {String(chapter.id).padStart(2, "0")}
+                </span>
+                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                <span>Unlock Education</span>
+                {(chapterPdfs.length > 0 || chapterVideoCount > 0) && (
+                  <>
+                    <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                    <span className="text-emerald-600 dark:text-emerald-400">Resources Available</span>
+                  </>
+                )}
               </div>
 
-              <h2 className="font-display font-bold text-xl md:text-3xl text-slate-100 tracking-tight leading-tight">
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-slate-950 dark:text-white tracking-[-0.02em] leading-[1.12] text-balance">
                 {chapter.title}
               </h2>
 
-              <div className="text-xs md:text-sm text-slate-300/95 max-w-2xl leading-relaxed italic">
+              <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
                 <Latex text={chapter.tagline} />
               </div>
             </div>
@@ -216,198 +247,213 @@ export default function ChapterDetails({
                 <button
                   type="button"
                   onClick={onOpenChapterMenu}
-                  className="flex items-center gap-2 px-4 min-h-[40px] bg-slate-800/60 hover:bg-slate-700/70 border border-slate-700/60 rounded-xl text-xs font-semibold text-slate-100 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  className="inline-flex items-center gap-2 px-4 min-h-[40px] bg-white dark:bg-slate-900/80 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-300/80 dark:border-slate-700/80 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                 >
-                  <Menu className="w-4 h-4" />
+                  <Menu className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   <span>All Chapters</span>
                 </button>
               </div>
             )}
           </div>
-        </div>
+        </header>
+
+        {/* Connected PDF Notes & Study Files for this Chapter (e.g. Chapter 9 Extreme Values) */}
+        {chapterPdfs.length > 0 && (
+          <section className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white">
+                Chapter {chapter.id} Study PDFs
+              </h3>
+              <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                {chapterPdfs.length} {chapterPdfs.length === 1 ? "file" : "files"} available
+              </span>
+            </div>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80 overflow-hidden shadow-2xs">
+              {chapterPdfs.map((pdf) => {
+                const catLabel =
+                  pdf.category === "notes"
+                    ? "Lesson Notes"
+                    : pdf.category === "questions"
+                    ? "Questions Only"
+                    : "Worked Solutions";
+                return (
+                  <div
+                    key={pdf.id}
+                    className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                      <div className="w-12 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 overflow-hidden shrink-0 flex items-center justify-center">
+                        {pdf.pages[0] ? (
+                          <img
+                            src={`${pdf.pages[0]}?v=hd2`}
+                            alt={`${pdf.fileName} cover`}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover object-top"
+                          />
+                        ) : (
+                          <FileText className="w-5 h-5 text-slate-400" />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white leading-snug">
+                          {pdf.fileName}
+                        </h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                          {catLabel} · {pdf.pageCount} Pages
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-end gap-2 shrink-0">
+                      {onOpenPdf && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenPdf(pdf.id)}
+                          className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Read Online</span>
+                        </button>
+                      )}
+                      <a
+                        href={pdf.pdfUrl}
+                        download={pdf.downloadName}
+                        className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download</span>
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* If this upcoming chapter already has YouTube videos (e.g. Chapter 9), show them right away */}
         {chapterVideoCount > 0 && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white flex items-center gap-2">
-                <PlayCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-                Chapter {chapter.id} Video Lessons Available Now
+          <section className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white">
+                Chapter {chapter.id} Video Lessons
               </h3>
+              <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                {chapterVideoCount} {chapterVideoCount === 1 ? "video" : "videos"}
+              </span>
             </div>
             <VideoLessons
               chapterId={chapter.id}
               chapterTitle={chapter.title}
               onOpenAllVideos={onNavigateToVideos}
             />
-          </div>
+          </section>
         )}
 
-        {/* Beautiful Coming Soon Placeholder with elegant animation */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 shadow-md p-8 md:p-12 rounded-3xl flex flex-col items-center text-center space-y-8"
-        >
-          {/* Animated Mathematical Orbital Circles & Hourglass icon */}
-          <div className="relative w-40 h-40 flex items-center justify-center">
-            {/* Pulsing glow background */}
-            <div className="absolute inset-0 bg-indigo-500/10 dark:bg-indigo-400/5 rounded-full blur-2xl animate-pulse" />
-
-            {/* Outer orbiting ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-              className="absolute w-36 h-36 rounded-full border border-dashed border-indigo-300 dark:border-indigo-800/60"
-            />
-
-            {/* Inner reverse orbiting ring */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
-              className="absolute w-28 h-28 rounded-full border border-dashed border-violet-400/50 dark:border-violet-800/40"
-            />
-
-            {/* Glowing active orbital node */}
-            <motion.div
-              animate={{
-                scale: [1, 1.15, 1],
-                opacity: [0.8, 1, 0.8],
-              }}
-              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-              className="absolute w-20 h-20 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20"
-            >
-              <Hourglass
-                className="w-8 h-8 animate-spin"
-                style={{ animationDuration: "6s" }}
-              />
-            </motion.div>
-
-            {/* Mathematical particles */}
-            <motion.div
-              animate={{
-                y: [-5, 5, -5],
-                x: [-3, 3, -3],
-              }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute top-2 right-4 text-xs font-mono font-bold text-indigo-500/60 select-none"
-            >
-              $f(x)$
-            </motion.div>
-            <motion.div
-              animate={{
-                y: [4, -4, 4],
-                x: [2, -2, 2],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 4.5,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-4 left-2 text-xs font-mono font-bold text-violet-500/60 select-none"
-            >
-              $\sum$
-            </motion.div>
-            <motion.div
-              animate={{
-                scale: [0.8, 1.1, 0.8],
-                opacity: [0.5, 0.9, 0.5],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 3.5,
-                ease: "easeInOut",
-              }}
-              className="absolute top-24 right-2 text-indigo-400"
-            >
-              <Sparkles className="w-4 h-4" />
-            </motion.div>
+        {/* Clean Editorial Status Card for Upcoming Interactive Notes */}
+        <div className="bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 shadow-2xs p-6 md:p-8 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-start gap-4 max-w-2xl">
+            <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
+              <Clock className="w-5 h-5" />
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                Interactive Syllabus Notes · In Progress
+              </p>
+              <h3 className="font-display font-bold text-base md:text-lg text-slate-900 dark:text-white tracking-tight">
+                Chapter {chapter.id} သင်ခန်းစာအပြည့်အစုံ မကြာမီထွက်ရှိပါမည်
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                ဤအခန်းအတွက် interactive notes၊ visualizers နှင့် practice quiz များကို ပြင်ဆင်နေပါသည်။ ဖော်ပြထားသော PDF နှင့် Video သင်ခန်းစာများ (သို့မဟုတ်) Chapter 1–5 ကို ဦးစွာ လေ့လာနိုင်ပါသည်။
+              </p>
+            </div>
           </div>
 
-          {/* Typography */}
-          <div className="space-y-4 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 text-[10px] font-bold border border-amber-200/40 dark:border-amber-900/30 uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" /> Coming Soon
-            </span>
-            <h3 className="font-display font-bold text-xl md:text-2xl text-slate-800 dark:text-slate-100 tracking-tight leading-tight">
-              မကြာမီလာမည် (Under Construction)
-            </h3>
-            <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-              ဤအခန်းသည် ပြင်ဆင်ရေးဆွဲနေဆဲ ဖြစ်ပါသည်။ အဆင့်မြင့် သင်ခန်းစာများ၊
-              interactive graphic simulations များနှင့်
-              ဉာဏ်စမ်းလေ့ကျင့်ခန်းများကို မကြာမီ အပြည့်အစုံ လေ့လာနိုင်တော့မည်
-              ဖြစ်သည်။
-            </p>
-            <p className="text-xs md:text-sm text-slate-500 dark:text-slate-500 leading-relaxed italic">
-              This chapter is currently under development. Fully-interactive 3D
-              mathematical visualization modules, step-by-step solved exercises,
-              and practice quizzes will be available here soon!
-            </p>
-          </div>
-
-          {/* Active Navigation/Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 pt-4 w-full justify-center max-w-md">
+          <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
             <button
-              onClick={() => {
-                if (onSelectChapter) {
-                  onSelectChapter(1);
-                }
-              }}
-              className="flex items-center justify-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md hover:shadow-lg cursor-pointer"
+              type="button"
+              onClick={() => onSelectChapter?.(1)}
+              className="flex items-center justify-center gap-2 px-4 min-h-[42px] bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
-              <GraduationCap className="w-4 h-4" />
-              Chapter 1 လေ့လာရန်
+              <GraduationCap className="w-4 h-4 shrink-0" />
+              <span>Chapter 1 လေ့လာရန်</span>
             </button>
             <button
-              onClick={() => {
-                if (onNavigateHome) {
-                  onNavigateHome();
-                }
-              }}
-              className="flex items-center justify-center gap-2 px-5 py-3 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition-all cursor-pointer"
+              type="button"
+              onClick={() => onNavigateHome?.()}
+              className="flex items-center justify-center gap-2 px-4 min-h-[42px] bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
-              <Compass className="w-4 h-4" />
-              ပင်မစာမျက်နှာသို့ (Home)
+              <Compass className="w-4 h-4 shrink-0" />
+              <span>Home</span>
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      {/* Chapter Overview Hero Header card */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[var(--hero-from)] via-[var(--hero-via)] to-[var(--hero-to)] text-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-800/80">
-        <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-6 w-72 h-72 rounded-full bg-indigo-400/15 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 transform -translate-x-12 translate-y-6 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
+      {/* Subtle Top Reading Progress Bar (visible while reading study notes) */}
+      {activeTab === "study" && readProgress > 1 && (
+        <div
+          aria-hidden="true"
+          className="print:hidden fixed top-0 left-0 right-0 z-50 h-[2.5px] bg-transparent pointer-events-none"
+        >
+          <div
+            className="h-full bg-indigo-500 transition-[width] duration-100 ease-out"
+            style={{ width: `${readProgress}%` }}
+          />
+        </div>
+      )}
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-4">
-          <div className="space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-              <span className="font-mono font-bold text-amber-300">Chapter {chapter.id}</span>
-              <span className="opacity-40" aria-hidden="true">·</span>
-              <span>Unlock Education Math Syllabus</span>
+      {/* Open-Canvas Editorial Chapter Header */}
+      <header className="pt-1 pb-6 md:pb-7 border-b border-slate-200/90 dark:border-slate-800/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
+                Chapter {String(chapter.id).padStart(2, "0")}
+              </span>
+              <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+              <span>Unlock Education</span>
+              {chapterPdfs.length > 0 && (
+                <>
+                  <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                  <span className="text-slate-600 dark:text-slate-300 tabular-nums">
+                    {chapterPdfs.length} {chapterPdfs.length === 1 ? "PDF" : "PDFs"}
+                  </span>
+                </>
+              )}
             </div>
 
-            <h2 className="font-display font-bold text-xl md:text-3xl text-white tracking-tight leading-tight">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-slate-950 dark:text-white tracking-[-0.02em] leading-[1.12] text-balance">
               {chapter.title}
             </h2>
 
-            <div className="text-xs md:text-sm text-slate-200/90 max-w-2xl leading-relaxed">
+            <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
               <Latex text={chapter.tagline} />
             </div>
           </div>
-          
+
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {chapterPdfs.length > 0 && onOpenPdf && (
+              <button
+                type="button"
+                onClick={() => onOpenPdf(chapterPdfs[0].id)}
+                className="inline-flex items-center gap-2 px-4 min-h-[40px] bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Chapter PDFs ({chapterPdfs.length})</span>
+              </button>
+            )}
             {onOpenChapterMenu && (
               <button
                 type="button"
                 onClick={onOpenChapterMenu}
-                className="flex items-center gap-2 px-3.5 min-h-[40px] bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] bg-white dark:bg-slate-900/80 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-300/80 dark:border-slate-700/80 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
               >
-                <Menu className="w-4 h-4" />
+                <Menu className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span>All Chapters</span>
               </button>
             )}
@@ -415,16 +461,16 @@ export default function ChapterDetails({
               <button
                 type="button"
                 onClick={onToggleReadingMode}
-                className="flex items-center gap-2 px-3.5 min-h-[40px] bg-slate-800/50 hover:bg-slate-700/60 border border-slate-700/50 rounded-xl text-xs font-semibold text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] bg-white dark:bg-slate-900/80 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-300/80 dark:border-slate-700/80 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
               >
                 {isReadingMode ? (
                   <>
-                    <Minimize className="w-4 h-4" />
+                    <Minimize className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                     <span>Exit Reading Mode</span>
                   </>
                 ) : (
                   <>
-                    <Maximize className="w-4 h-4" />
+                    <Maximize className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                     <span>Reading Mode</span>
                   </>
                 )}
@@ -432,7 +478,7 @@ export default function ChapterDetails({
             )}
           </div>
         </div>
-      </div>
+      </header>
 
       {![1, 2, 3, 4, 5].includes(chapter.id) ? (
         <div className="flex flex-col items-center justify-center p-10 sm:p-12 mt-6 bg-white dark:bg-slate-900/60 rounded-2xl border border-slate-200/70 dark:border-slate-800/60 text-center">
@@ -915,7 +961,7 @@ export default function ChapterDetails({
               chapter.id === 4 ? (
                 <div className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-sm rounded-2xl p-10 flex flex-col items-center justify-center text-center space-y-4">
                   <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-1">
-                    <Hourglass className="w-7 h-7" />
+                    <Clock className="w-7 h-7" />
                   </div>
                   <h3 className="font-display font-bold text-xl text-slate-800 dark:text-slate-100">Coming Soon</h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
@@ -931,7 +977,7 @@ export default function ChapterDetails({
               chapter.id === 4 ? (
                 <div className="bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 shadow-sm rounded-2xl p-10 flex flex-col items-center justify-center text-center space-y-4">
                   <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-1">
-                    <Hourglass className="w-7 h-7" />
+                    <Clock className="w-7 h-7" />
                   </div>
                   <h3 className="font-display font-bold text-xl text-slate-800 dark:text-slate-100">Coming Soon</h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">

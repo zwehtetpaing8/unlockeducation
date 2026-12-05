@@ -1239,8 +1239,8 @@ Return a JSON array of exactly 5 multiple choice questions related to this math 
     if (view === "pdfs" || req.path === "/pdfs") {
       return {
         url: pageUrl,
-        title: "Grade 12 Mathematics Past Paper & Solution PDFs – Unlock Education",
-        description: "Read and download Grade 12 Mathematics Past Paper Questions & Worked Solutions PDFs by Sayar Zwe (Unlock Education).",
+        title: "Grade 12 Mathematics Study Files & Past Paper PDFs – Unlock Education",
+        description: "Read and download Grade 12 Mathematics Lesson Notes, Past Paper Questions & Worked Solutions PDFs from Unlock Education.",
         image: `${baseUrl}/logo.png`,
       };
     }

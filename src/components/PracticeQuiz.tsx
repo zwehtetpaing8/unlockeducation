@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Question } from '../types';
 import Latex from './Latex';
-import { Check, X, Award, RotateCcw, ArrowRight, Lightbulb, Sparkles, Loader2, RefreshCw } from 'lucide-react';
+import { Check, X, Award, RotateCcw, ArrowRight, Lightbulb, BookOpen, Loader2, RefreshCw } from 'lucide-react';
 
 interface PracticeQuizProps {
   chapterId: number;
@@ -76,12 +76,12 @@ export default function PracticeQuiz({ chapterId, questions, chapterTitle, chapt
 
   if (!activeQuestions || activeQuestions.length === 0) {
     return (
-      <div className="p-6 sm:p-8 text-center text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col items-center justify-center space-y-4 shadow-sm">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
-          <Sparkles className="w-7 h-7" />
+      <div className="p-6 sm:p-8 text-center text-slate-500 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 flex flex-col items-center justify-center space-y-4">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          <BookOpen className="w-6 h-6" />
         </div>
         <div>
-          <p className="font-display font-semibold text-sm text-slate-800 dark:text-slate-200">No static practice quiz available.</p>
+          <p className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">No static practice quiz available.</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto leading-relaxed">
             Generate a fresh multiple-choice quiz based on this chapter&apos;s concepts to test your understanding.
           </p>
@@ -97,7 +97,7 @@ export default function PracticeQuiz({ chapterId, questions, chapterTitle, chapt
           type="button"
           onClick={handleGenerateQuiz}
           disabled={isGenerating}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-xl shadow-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
         >
           {isGenerating ? (
             <>
@@ -106,8 +106,8 @@ export default function PracticeQuiz({ chapterId, questions, chapterTitle, chapt
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4" />
-              <span>Generate Quiz with AI</span>
+              <RefreshCw className="w-4 h-4" />
+              <span>Generate Practice Quiz</span>
             </>
           )}
         </button>
@@ -191,7 +191,7 @@ export default function PracticeQuiz({ chapterId, questions, chapterTitle, chapt
     : Math.round(((currentQuestionIdx + (isAnswered ? 1 : 0)) / activeQuestions.length) * 100);
 
   return (
-    <div id="practice-quiz" className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm overflow-hidden">
+    <div id="practice-quiz" className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden">
       <div className="bg-slate-50/80 dark:bg-slate-950/60 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h4 className="font-display font-semibold text-slate-900 dark:text-slate-100 text-sm leading-tight">
@@ -286,8 +286,8 @@ export default function PracticeQuiz({ chapterId, questions, chapterTitle, chapt
                 disabled={isGenerating}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>{isGenerating ? 'Generating...' : 'Try New AI Set'}</span>
+                <RefreshCw className={`w-4 h-4 ${isGenerating ? 'animate-spin' : ''}`} />
+                <span>{isGenerating ? 'Generating...' : 'Try New Question Set'}</span>
               </button>
             </div>
           </div>

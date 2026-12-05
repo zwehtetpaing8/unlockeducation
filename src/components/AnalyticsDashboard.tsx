@@ -271,7 +271,7 @@ export default function AnalyticsDashboard({ onNavigateHome }: AnalyticsDashboar
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl space-y-6 text-center"
+          className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 shadow-sm space-y-6 text-center"
         >
           <div className="w-16 h-16 mx-auto bg-indigo-50 dark:bg-indigo-950/60 rounded-2xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/30">
             <KeyRound className="w-8 h-8" />
@@ -380,7 +380,7 @@ export default function AnalyticsDashboard({ onNavigateHome }: AnalyticsDashboar
   return (
     <div className="space-y-6">
       {/* Top Header & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-4">
           {onNavigateHome && (
             <button
@@ -435,23 +435,23 @@ export default function AnalyticsDashboard({ onNavigateHome }: AnalyticsDashboar
       </div>
 
       {/* Portal Link Info Banner (credential-free URL) */}
-      <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-slate-900 text-white p-5 rounded-3xl border border-indigo-900/50 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-slate-950 dark:bg-slate-900 text-white p-5 rounded-xl border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <KeyRound className="w-4 h-4 text-indigo-400" />
-            <h3 className="text-sm font-bold tracking-tight">Owner Portal Link</h3>
+            <h3 className="text-sm font-semibold tracking-tight">Owner Portal Link</h3>
           </div>
           <p className="text-xs text-slate-300">
             Bookmark this link to open the owner sign-in page (passwords are never placed in URLs):
           </p>
-          <div className="text-[11px] font-mono text-indigo-300 bg-black/40 px-3 py-1.5 rounded-lg overflow-x-auto max-w-xl truncate border border-indigo-500/20">
+          <div className="text-[11px] font-mono text-indigo-300 bg-black/40 px-3 py-1.5 rounded-lg overflow-x-auto max-w-xl truncate border border-slate-800">
             {portalLink}
           </div>
         </div>
 
         <button
           onClick={copyPortalLink}
-          className="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-md shadow-indigo-500/30 shrink-0 self-start lg:self-auto"
+          className="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-950 rounded-xl text-xs font-semibold transition flex items-center gap-2 cursor-pointer shrink-0 self-start lg:self-auto"
         >
           {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
           <span>{copied ? 'Copied' : 'Copy Portal Link'}</span>
@@ -506,7 +506,7 @@ export default function AnalyticsDashboard({ onNavigateHome }: AnalyticsDashboar
       {/* Main Content: Logs Table & Top IPs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left 8 columns: Recent Visitor Log Table */}
-        <div className="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm p-6 space-y-4">
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
               <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">
@@ -616,7 +616,7 @@ export default function AnalyticsDashboard({ onNavigateHome }: AnalyticsDashboar
         </div>
 
         {/* Right 4 columns: Top Visiting IP addresses */}
-        <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-sm p-6 space-y-4">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
           <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
             <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">
               Top Visitor IPs

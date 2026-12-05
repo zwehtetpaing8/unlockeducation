@@ -13,9 +13,8 @@ import {
   Eye,
   EyeOff,
   Presentation,
-  Activity, 
-  Sparkles, 
-  Compass, 
+  Activity,
+  Compass,
   CheckCircle2,
   Calendar,
   Layers,
@@ -41,9 +40,9 @@ interface LatexProps {
 
 function Chapter2Header() {
   return (
-    <div className="my-6 p-5 bg-gradient-to-br from-emerald-50/80 to-teal-50/80 dark:from-emerald-950/40 dark:to-slate-900/60 rounded-2xl border border-emerald-100 dark:border-emerald-900/50 shadow-sm text-center overflow-x-auto">
-      <h4 className="text-base font-bold text-emerald-900 dark:text-emerald-200 mb-2">Chapter 2: Mathematical Induction</h4>
-      <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">The Principle of Mathematical Induction (Domino Chain Effect)</p>
+    <div className="my-6 p-5 bg-white dark:bg-slate-900/75 rounded-xl border border-slate-200/90 dark:border-slate-800 text-center overflow-x-auto">
+      <h4 className="text-base font-display font-semibold text-slate-950 dark:text-white mb-1.5">Chapter 2: Mathematical Induction</h4>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">The Principle of Mathematical Induction (Domino Chain Effect)</p>
       <svg className="mx-auto" width="450" height="150" viewBox="0 0 450 150">
         <g transform="translate(30, 20)">
           <rect x="0" y="20" width="70" height="90" rx="8" fill="#10b981" />
@@ -195,9 +194,9 @@ function DominoChainFigure() {
 
 function Chapter3Header() {
   return (
-    <div className="my-6 p-5 bg-gradient-to-br from-amber-50/80 to-orange-50/80 dark:from-amber-950/40 dark:to-slate-900/60 rounded-2xl border border-amber-100 dark:border-amber-900/50 shadow-sm text-center overflow-x-auto">
-      <h4 className="text-base font-bold text-amber-900 dark:text-amber-200 mb-2">Chapter 3: Analytical Solid Geometry</h4>
-      <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">3D Rectangular Coordinate System & Point P(x, y, z)</p>
+    <div className="my-6 p-5 bg-white dark:bg-slate-900/75 rounded-xl border border-slate-200/90 dark:border-slate-800 text-center overflow-x-auto">
+      <h4 className="text-base font-display font-semibold text-slate-950 dark:text-white mb-1.5">Chapter 3: Analytical Solid Geometry</h4>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">3D Rectangular Coordinate System &amp; Point P(x, y, z)</p>
       <svg className="mx-auto" width="440" height="250" viewBox="0 0 440 250">
         <g transform="translate(200, 150)">
           {/* Highlight Projection Box Base */}
@@ -272,9 +271,9 @@ function Chapter3Header() {
 }
 function Chapter4Header() {
   return (
-    <div className="my-6 p-5 bg-gradient-to-br from-purple-50/80 to-pink-50/80 dark:from-purple-950/40 dark:to-slate-900/60 rounded-2xl border border-purple-100 dark:border-purple-900/50 shadow-sm text-center overflow-x-auto">
-      <h4 className="text-base font-bold text-purple-900 dark:text-purple-200 mb-2">Chapter 4: Vector Algebra</h4>
-      <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">Vector Addition & Position Vectors in 3D Space</p>
+    <div className="my-6 p-5 bg-white dark:bg-slate-900/75 rounded-xl border border-slate-200/90 dark:border-slate-800 text-center overflow-x-auto">
+      <h4 className="text-base font-display font-semibold text-slate-950 dark:text-white mb-1.5">Chapter 4: Vector Algebra</h4>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Vector Addition &amp; Position Vectors in 3D Space</p>
       <svg className="mx-auto" width="440" height="190" viewBox="0 0 440 190">
         <g transform="translate(30, 20)">
           <text x="90" y="15" fontSize="13" fill="#7e22ce" fontWeight="bold" textAnchor="middle">Triangle Law of Vector Addition</text>
@@ -302,9 +301,9 @@ function Chapter4Header() {
 
 function Chapter5Header() {
   return (
-    <div className="my-6 p-5 bg-gradient-to-br from-blue-50/80 to-indigo-50/80 dark:from-blue-950/40 dark:to-slate-900/60 rounded-2xl border border-blue-100 dark:border-blue-900/50 shadow-sm text-center overflow-x-auto">
-      <h4 className="text-base font-bold text-blue-900 dark:text-blue-200 mb-2">Chapter 5: Permutations and Combinations</h4>
-      <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">Permutation (Order Matters) vs Combination (Order Doesn't Matter)</p>
+    <div className="my-6 p-5 bg-white dark:bg-slate-900/75 rounded-xl border border-slate-200/90 dark:border-slate-800 text-center overflow-x-auto">
+      <h4 className="text-base font-display font-semibold text-slate-950 dark:text-white mb-1.5">Chapter 5: Permutations and Combinations</h4>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Permutation (Order Matters) vs Combination (Order Doesn&apos;t Matter)</p>
       <svg className="mx-auto" width="460" height="160" viewBox="0 0 460 160">
         <g transform="translate(20, 20)">
           <rect x="0" y="0" width="200" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" strokeWidth="2" className="dark:fill-slate-800 dark:stroke-blue-500" />
@@ -331,9 +330,9 @@ function Chapter5Header() {
 
 function Chapter1Header() {
   return (
-    <div className="my-6 p-5 bg-gradient-to-br from-indigo-50/80 to-blue-50/80 dark:from-indigo-950/40 dark:to-slate-900/60 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 shadow-sm text-center overflow-x-auto">
-      <h4 className="text-base font-bold text-indigo-900 dark:text-indigo-200 mb-2">Chapter 1: Complex Numbers</h4>
-      <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">Argand Plane Representation of Complex Number z = a + bi</p>
+    <div className="my-6 p-5 bg-white dark:bg-slate-900/75 rounded-xl border border-slate-200/90 dark:border-slate-800 text-center overflow-x-auto">
+      <h4 className="text-base font-display font-semibold text-slate-950 dark:text-white mb-1.5">Chapter 1: Complex Numbers</h4>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Argand Plane Representation of Complex Number z = a + bi</p>
       <svg className="mx-auto" width="460" height="220" viewBox="0 0 460 220">
         <defs>
           <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -3904,7 +3903,7 @@ export default function Latex({ text, block = false, insideSolution = false }: L
       i = j - 1; // skip forward to the end of the blockquote
 
       renderedElements.push(
-        <blockquote key={"quote-" + i} className="border-l-4 border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/10 p-4 rounded-r-xl my-4 text-slate-700 dark:text-slate-300">
+        <blockquote key={"quote-" + i} className="border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 p-4 rounded-xl my-4 text-slate-700 dark:text-slate-300">
           <Latex text={quoteLines.join('\n')} />
         </blockquote>
       );
@@ -4479,8 +4478,7 @@ case 'Chap4_Fig5':
     if (line.startsWith('###### ')) {
       flushList(i);
       renderedElements.push(
-        <h6 key={"h6-" + i} id={slugify(line.slice(7))} className="font-display font-bold text-slate-900 dark:text-slate-100 mt-4 mb-2 text-xs md:text-sm flex items-center gap-1.5 border-b border-dashed border-slate-100 dark:border-slate-800 pb-1 w-full">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+        <h6 key={"h6-" + i} id={slugify(line.slice(7))} className="font-sans font-semibold text-slate-900 dark:text-slate-100 mt-4 mb-2 text-xs md:text-sm border-b border-slate-200/70 dark:border-slate-800 pb-1 w-full">
           <span>{renderMathText(line.slice(7))}</span>
         </h6>
       );
@@ -4490,8 +4488,7 @@ case 'Chap4_Fig5':
     if (line.startsWith('##### ')) {
       flushList(i);
       renderedElements.push(
-        <h5 key={"h5-" + i} id={slugify(line.slice(6))} className="font-display font-semibold text-indigo-600 dark:text-indigo-400 mt-5 mb-2.5 text-xs uppercase tracking-wider flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+        <h5 key={"h5-" + i} id={slugify(line.slice(6))} className="font-sans font-semibold text-indigo-700 dark:text-indigo-400 mt-5 mb-2 text-xs md:text-[13px] tracking-tight">
           <span>{renderMathText(line.slice(6))}</span>
         </h5>
       );
@@ -4501,8 +4498,8 @@ case 'Chap4_Fig5':
     if (line.startsWith('#### ')) {
       flushList(i);
       renderedElements.push(
-        <h4 key={"h4-" + i} id={slugify(line.slice(5))} className="font-display font-semibold text-slate-800 dark:text-slate-200 mt-4 mb-2 text-xs md:text-sm flex items-center gap-1.5">
-          <ChevronRight className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+        <h4 key={"h4-" + i} id={slugify(line.slice(5))} className="font-sans font-semibold text-slate-900 dark:text-slate-100 mt-5 mb-2 text-xs md:text-sm flex items-center gap-1.5">
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span>{renderMathText(line.slice(5))}</span>
         </h4>
       );
@@ -4512,8 +4509,7 @@ case 'Chap4_Fig5':
     if (line.startsWith('### ')) {
       flushList(i);
       renderedElements.push(
-        <h3 key={"h3-" + i} id={slugify(line.slice(4))} className="font-display font-bold text-slate-900 dark:text-slate-100 mt-6 mb-3 text-sm md:text-base border-b border-slate-100 dark:border-slate-800/60 pb-1.5 flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-indigo-500" />
+        <h3 key={"h3-" + i} id={slugify(line.slice(4))} className="font-display font-semibold text-slate-950 dark:text-white mt-7 mb-3 text-base md:text-lg border-b border-slate-200/80 dark:border-slate-800 pb-1.5">
           <span>{renderMathText(line.slice(4))}</span>
         </h3>
       );
@@ -4523,8 +4519,7 @@ case 'Chap4_Fig5':
     if (line.startsWith('## ')) {
       flushList(i);
       renderedElements.push(
-        <h2 key={"h2-" + i} id={slugify(line.slice(3))} className="font-display font-bold text-slate-950 dark:text-white mt-8 mb-4 text-base md:text-lg border-b border-slate-200 dark:border-slate-800 pb-2 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-indigo-600" />
+        <h2 key={"h2-" + i} id={slugify(line.slice(3))} className="font-display font-semibold text-slate-950 dark:text-white mt-8 mb-4 text-lg md:text-xl border-b border-slate-200/90 dark:border-slate-800 pb-2">
           <span>{renderMathText(line.slice(3))}</span>
         </h2>
       );
@@ -4534,8 +4529,7 @@ case 'Chap4_Fig5':
     if (line.startsWith('# ')) {
       flushList(i);
       renderedElements.push(
-        <h1 key={"h1-" + i} id={slugify(line.slice(2))} className="font-display font-extrabold text-slate-950 dark:text-white mt-10 mb-6 text-lg md:text-xl border-b-2 border-indigo-100 dark:border-indigo-900 pb-3 flex items-center gap-2">
-          <BookOpen className="w-6 h-6 text-indigo-600" />
+        <h1 key={"h1-" + i} id={slugify(line.slice(2))} className="font-display font-semibold text-slate-950 dark:text-white mt-10 mb-5 text-xl md:text-2xl border-b border-slate-200 dark:border-slate-800 pb-2.5">
           <span>{renderMathText(line.slice(2))}</span>
         </h1>
       );
@@ -4598,47 +4592,30 @@ case 'Chap4_Fig5':
           j++;
         }
         i = j - 1;
-        let bgStyle = "bg-slate-50/90 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-700/70";
-        let textAccent = "text-slate-700 dark:text-slate-200";
-        let icon = <Info className="w-4 h-4 text-slate-500" />;
+        // Refined Academic Theorem & Note Frames (monochrome surface + crisp hairline + scholarly label)
+        let bgStyle = "bg-slate-50/75 dark:bg-slate-900/60 border-slate-200/90 dark:border-slate-800";
         let titleColor = "text-slate-900 dark:text-white";
+        const catLower = category.toLowerCase();
 
-        if (category.toLowerCase().includes("definition") || category.toLowerCase().includes("direction vector")) {
-          bgStyle = "bg-amber-50/70 dark:bg-amber-950/25 border-amber-200/80 dark:border-amber-800/50";
-          textAccent = "text-slate-800 dark:text-slate-200";
-          icon = <BookOpen className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
-          titleColor = "text-amber-900 dark:text-amber-300 font-bold";
-        } else if (category.toLowerCase().includes("concept check") || category.toLowerCase().includes("motivation")) {
-          bgStyle = "bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200/80 dark:border-indigo-800/50";
-          textAccent = "text-slate-800 dark:text-slate-200";
-          icon = <Compass className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
-          titleColor = "text-indigo-900 dark:text-indigo-300 font-bold";
-        } else if (category.toLowerCase().includes("rule")) {
-          bgStyle = "bg-sky-50/70 dark:bg-sky-950/30 border-sky-200/80 dark:border-sky-800/50";
-          textAccent = "text-slate-800 dark:text-slate-200";
-          icon = <Star className="w-4 h-4 text-sky-600 dark:text-sky-400" />;
-          titleColor = "text-sky-900 dark:text-sky-300 font-bold";
-        } else if (category.toLowerCase().includes("check") || category.toLowerCase().includes("vector equation in component form")) {
-          bgStyle = "bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200/80 dark:border-emerald-800/50";
-          textAccent = "text-slate-800 dark:text-slate-200";
-          icon = <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
-          titleColor = "text-emerald-900 dark:text-emerald-300 font-bold";
-        } else if (category.toLowerCase().includes("solution") || category.toLowerCase().includes("method")) {
-          bgStyle = "bg-slate-50/95 dark:bg-slate-800/50 border-slate-200/90 dark:border-slate-700/80 p-4";
-          textAccent = "text-slate-800 dark:text-slate-200";
-          icon = <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
-          titleColor = "text-indigo-700 dark:text-indigo-300 font-bold";
+        if (catLower.includes("definition") || catLower.includes("direction vector") || catLower.includes("rule")) {
+          bgStyle = "bg-white dark:bg-slate-900/75 border-slate-300/80 dark:border-slate-700/80";
+          titleColor = "text-indigo-700 dark:text-indigo-400";
+        } else if (catLower.includes("check") || catLower.includes("vector equation in component form")) {
+          bgStyle = "bg-slate-50/75 dark:bg-slate-900/60 border-slate-200/90 dark:border-slate-800";
+          titleColor = "text-emerald-700 dark:text-emerald-400";
+        } else if (catLower.includes("solution") || catLower.includes("method")) {
+          bgStyle = "bg-slate-50/70 dark:bg-slate-900/50 border-slate-200/90 dark:border-slate-800";
+          titleColor = "text-slate-950 dark:text-white";
         }
 
         renderedElements.push(
-          <div key={"card-" + i} className={"p-4 rounded-xl border my-4 shadow-2xs " + bgStyle}>
-            <div className="flex items-center gap-2 mb-2">
-              {icon}
-              <span className={`text-xs uppercase tracking-wider font-display font-bold ${titleColor}`}>
+          <div key={"card-" + i} className={"p-4 sm:p-5 rounded-xl border my-4 " + bgStyle}>
+            <div className="pb-2 mb-2.5 border-b border-slate-200/70 dark:border-slate-800/80">
+              <span className={`text-xs font-display font-semibold tracking-tight ${titleColor}`}>
                 {category}
               </span>
             </div>
-            <div className={`text-xs md:text-sm leading-relaxed overflow-x-auto scrollbar-none py-1 ${textAccent}`}>
+            <div className="text-xs md:text-sm leading-relaxed overflow-x-auto scrollbar-none py-0.5 text-slate-800 dark:text-slate-200">
               {renderMathText(remainder)}
             </div>
           </div>

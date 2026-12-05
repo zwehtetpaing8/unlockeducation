@@ -1,12 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @variant dark (&:where(.dark, .dark *):not([data-wb-surface="light"], [data-wb-surface="light"] *));
 @import "katex/dist/katex.min.css";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Myanmar", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Sans Myanmar", Georgia, ui-serif, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display {
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 /* ============================================================================
@@ -16,43 +22,43 @@
 
 :root,
 :root[data-palette="ocean"] {
-  /* Default Brand Accent: Academic Sky & Sapphire Blue (matches logo.png) */
-  --color-indigo-50: #f0f9ff;
-  --color-indigo-100: #e0f2fe;
-  --color-indigo-200: #bae6fd;
-  --color-indigo-300: #7dd3fc;
-  --color-indigo-400: #38bdf8;
-  --color-indigo-500: #0ea5e9;
-  --color-indigo-600: #0284c7;
-  --color-indigo-700: #0369a1;
-  --color-indigo-800: #075985;
-  --color-indigo-900: #0c4a6e;
-  --color-indigo-950: #082f49;
+  /* Default Brand Accent: Prestige Academic Sapphire (60-30-10 discipline) */
+  --color-indigo-50: #eff6ff;
+  --color-indigo-100: #dbeafe;
+  --color-indigo-200: #bfdbfe;
+  --color-indigo-300: #93c5fd;
+  --color-indigo-400: #60a5fa;
+  --color-indigo-500: #2563eb;
+  --color-indigo-600: #1d4ed8;
+  --color-indigo-700: #1e40af;
+  --color-indigo-800: #1e3a8a;
+  --color-indigo-900: #172554;
+  --color-indigo-950: #0f172a;
 
   --color-violet-50: #fffbeb;
   --color-violet-100: #fef3c7;
   --color-violet-200: #fde68a;
   --color-violet-300: #fcd34d;
   --color-violet-400: #fbbf24;
-  --color-violet-500: #f59e0b;
-  --color-violet-600: #d97706;
-  --color-violet-700: #b45309;
-  --color-violet-800: #92400e;
-  --color-violet-900: #78350f;
-  --color-violet-950: #451a03;
+  --color-violet-500: #d97706;
+  --color-violet-600: #b45309;
+  --color-violet-700: #92400e;
+  --color-violet-800: #78350f;
+  --color-violet-900: #451a03;
+  --color-violet-950: #291002;
 
-  /* Crisp Light Mode Surface Hierarchy (reduces glare, improves card definition) */
-  --color-slate-50: #f4f7fb;
-  --color-slate-100: #e9eef5;
-  --color-slate-200: #d5dfec;
-  --color-slate-300: #b0c0d4;
+  /* Crisp Architectural Neutrals (Gallery White/Alabaster Light & Carbon Ink Dark) */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
   --color-slate-400: #64748b;
   --color-slate-500: #475569;
   --color-slate-600: #334155;
   --color-slate-700: #1e293b;
   --color-slate-800: #0f172a;
-  --color-slate-900: #0b1324;
-  --color-slate-950: #070d19;
+  --color-slate-900: #0b1120;
+  --color-slate-950: #070b14;
 
   --hero-from: #0a1628;
   --hero-via: #0e2440;

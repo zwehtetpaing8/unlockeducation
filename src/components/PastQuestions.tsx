@@ -7,7 +7,6 @@ import {
   XCircle,
   ChevronDown,
   ChevronUp,
-  Sparkles,
   RefreshCw,
   Play,
   Eye,
@@ -349,7 +348,7 @@ export default function PastQuestions() {
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               <span>With Solutions ({totalSolvedCount})</span>
             </button>
           </div>

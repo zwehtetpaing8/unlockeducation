@@ -269,25 +269,15 @@ export default function CommunityWorkbench({
         </div>
       </div>
 
-      {/* macOS Stage Manager Surface */}
-      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-200/80 dark:from-[#0b1120] dark:via-[#111933] dark:to-[#090e1a] shadow-sm">
-        {/* Subtle Ambient Wallpaper Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-sky-400/15 dark:bg-sky-500/10 blur-3xl"
-        />
-
-        {/* Top Menu Bar (Full-width equal segmented control on mobile, compact macOS bar on desktop) */}
-        <div className="relative z-10 px-2.5 sm:px-5 py-2.5 bg-white/75 dark:bg-slate-950/65 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-2 sm:gap-3">
+      {/* Clean Editorial Community Feed Container */}
+      <div className="relative rounded-xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+        {/* Top Filter Bar */}
+        <div className="relative z-10 px-3 sm:px-5 py-2.5 bg-slate-50/80 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 sm:gap-3">
           {/* Segmented Source Tabs */}
           <div
             role="tablist"
             aria-label="Filter updates by platform"
-            className="grid grid-cols-3 flex-1 sm:flex-none sm:inline-flex items-center gap-1 p-1 bg-slate-200/75 dark:bg-white/5 rounded-xl border border-slate-200/80 dark:border-white/10"
+            className="grid grid-cols-3 flex-1 sm:flex-none sm:inline-flex items-center gap-1 p-1 bg-slate-200/60 dark:bg-slate-800/80 rounded-lg border border-slate-200/70 dark:border-slate-700/60"
           >
             <button
               type="button"

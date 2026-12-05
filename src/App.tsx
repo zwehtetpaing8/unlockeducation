@@ -7,8 +7,9 @@ import AnalyticsDashboard from './components/AnalyticsDashboard';
 import PastQuestions from './components/PastQuestions';
 import PdfLibrary from './components/PdfLibrary';
 import VideoLessons from './components/VideoLessons';
+import GlobalSearchModal, { SearchAction } from './components/GlobalSearchModal';
 import { motion, AnimatePresence } from 'motion/react';
-import { BookOpen, Calculator, Search, Menu, X, GraduationCap, ChevronRight, Hash, Home, Facebook, Send, Bug, Youtube, Mail, Copy, Check, ExternalLink, ShieldCheck, FileText, Download, PlayCircle } from 'lucide-react';
+import { BookOpen, Calculator, Search, Menu, X, ChevronRight, Hash, Home, Facebook, Send, Bug, Youtube, Mail, Copy, Check, ExternalLink, FileText, Download, PlayCircle } from 'lucide-react';
 import ThemeToggle from './components/ThemeToggle';
 
 type ActiveView = 'home' | 'syllabus' | 'videos' | 'formulas' | 'past-questions' | 'pdfs' | 'analytics';
@@ -49,7 +50,27 @@ export default function App() {
   const [isReadingMode, setIsReadingMode] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [isBugModalOpen, setIsBugModalOpen] = useState<boolean>(false);
+  const [isGlobalSearchOpen, setIsGlobalSearchOpen] = useState<boolean>(false);
+  const [pendingPdfId, setPendingPdfId] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
+
+  const handleOpenPdf = (pdfId: string) => {
+    setPendingPdfId(pdfId);
+    setActiveView('pdfs');
+  };
+
+  const handleGlobalSearchSelect = (action: SearchAction) => {
+    if (action.type === 'chapter') {
+      setSelectedChapterId(action.chapterId);
+      setActiveView('syllabus');
+    } else if (action.type === 'formulas') {
+      setActiveView('formulas');
+    } else if (action.type === 'pdf') {
+      handleOpenPdf(action.pdfId);
+    } else if (action.type === 'past-questions') {
+      setActiveView('past-questions');
+    }
+  };
 
   
   const handleToggleComplete = (id: number, completed: boolean) => {
@@ -191,10 +212,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [activeView, selectedChapterId]);
 
-  // Dismiss drawer or bug modal on Escape key
+  // Global Cmd/Ctrl+K shortcut for search & Escape dismissal for drawer/modal
   useEffect(() => {
-    if (!mobileMenuOpen && !isBugModalOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsGlobalSearchOpen((prev) => !prev);
+        return;
+      }
       if (e.key === 'Escape') {
         if (isBugModalOpen) setIsBugModalOpen(false);
         if (mobileMenuOpen) setMobileMenuOpen(false);
@@ -215,125 +240,111 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 print:bg-white print:text-black font-sans text-slate-800 dark:text-slate-200 antialiased flex flex-col pb-20 md:pb-0 transition-colors duration-200">
-      {/* Top Main Navigation Header */}
+      {/* Top Main Navigation Header (Clean 3-Zone Editorial Contract) */}
       {!isReadingMode && (
-      <header className="print:hidden sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 md:px-8 h-14 md:h-16 flex items-center justify-between shadow-2xs">
-        <button 
-          type="button"
-          onClick={() => setActiveView('home')}
-          className="flex items-center gap-2.5 text-left cursor-pointer group rounded-xl py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 transition-all"
-        >
-          <div className="w-9 h-9 rounded-xl overflow-hidden shadow-2xs group-hover:scale-105 transition-transform duration-200 bg-transparent flex items-center justify-center shrink-0">
-            <img src="/logo.png" alt="Unlock Education Logo" className="w-full h-full object-contain" />
-          </div>
-          <div className="min-w-0">
-            <h1 className="font-display font-bold text-sm md:text-base tracking-tight text-slate-900 dark:text-white leading-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+      <header className="print:hidden sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className={`mx-auto w-full px-4 md:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-6 md:gap-8 ${activeView === 'syllabus' ? 'max-w-[1440px]' : 'max-w-7xl'}`}>
+          {/* Zone 1: Single-line Brand Wordmark */}
+          <button
+            type="button"
+            onClick={() => setActiveView('home')}
+            className="flex items-center gap-2.5 text-left cursor-pointer group rounded-lg py-1 pr-1 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+          >
+            <div className="w-8 h-8 rounded-lg overflow-hidden bg-transparent flex items-center justify-center shrink-0">
+              <img src="/logo.png" alt="Unlock Education Logo" className="w-full h-full object-contain" />
+            </div>
+            <span className="font-display font-semibold text-base md:text-[17px] tracking-[-0.015em] text-slate-950 dark:text-white whitespace-nowrap shrink-0 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
               Unlock Education
-            </h1>
-            <p className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
-              Grade 12 Mathematics
-            </p>
-          </div>
-        </button>
+            </span>
+          </button>
 
-        {/* Desktop Controls (Tabs & Theme Selector) */}
-        <div className="hidden md:flex items-center gap-3">
-          {/* View selection tabs */}
-          <nav aria-label="Primary navigation" className="flex items-center gap-1 p-1 bg-slate-100/90 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-xl">
-            <button
-              type="button"
-              onClick={() => setActiveView('home')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-                activeView === 'home'
-                  ? 'bg-white dark:bg-slate-800 shadow-2xs text-indigo-600 dark:text-indigo-400 font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <Home className="w-3.5 h-3.5" />
-              Home
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('syllabus')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-                activeView === 'syllabus'
-                  ? 'bg-white dark:bg-slate-800 shadow-2xs text-indigo-600 dark:text-indigo-400 font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              Syllabus
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setVideoNavTarget({});
-                setActiveView('videos');
-              }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-                activeView === 'videos'
-                  ? 'bg-white dark:bg-slate-800 shadow-2xs text-indigo-600 dark:text-indigo-400 font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <PlayCircle className="w-3.5 h-3.5" />
-              Videos
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('formulas')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-                activeView === 'formulas'
-                  ? 'bg-white dark:bg-slate-800 shadow-2xs text-indigo-600 dark:text-indigo-400 font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <Calculator className="w-3.5 h-3.5" />
-              Formulas
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView(lastExamsView)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
-                activeView === 'past-questions' || activeView === 'pdfs'
-                  ? 'bg-white dark:bg-slate-800 shadow-2xs text-indigo-600 dark:text-indigo-400 font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Exams
-            </button>
+          {/* Zone 2: Clean Editorial Text Navigation Links */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-7 h-full">
+            {(
+              [
+                { id: 'home', label: 'Home', active: activeView === 'home', onClick: () => setActiveView('home') },
+                { id: 'syllabus', label: 'Syllabus', active: activeView === 'syllabus', onClick: () => setActiveView('syllabus') },
+                {
+                  id: 'videos',
+                  label: 'Videos',
+                  active: activeView === 'videos',
+                  onClick: () => {
+                    setVideoNavTarget({});
+                    setActiveView('videos');
+                  },
+                },
+                { id: 'formulas', label: 'Formulas', active: activeView === 'formulas', onClick: () => setActiveView('formulas') },
+                {
+                  id: 'exams',
+                  label: 'Exams',
+                  active: activeView === 'past-questions' || activeView === 'pdfs',
+                  onClick: () => setActiveView(lastExamsView),
+                },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={item.onClick}
+                aria-current={item.active ? 'page' : undefined}
+                className={`relative h-full inline-flex items-center text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-sm ${
+                  item.active
+                    ? 'text-slate-950 dark:text-white font-semibold'
+                    : 'text-slate-500 dark:text-slate-400 font-medium hover:text-slate-950 dark:hover:text-white'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-slate-950 dark:bg-white rounded-full"
+                  />
+                )}
+              </button>
+            ))}
           </nav>
 
-          {activeView === 'syllabus' && (
+          {/* Zone 3: Restrained Right Utility Controls */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
-              title="Open Chapter Menu"
+              onClick={() => setIsGlobalSearchOpen(true)}
+              className="inline-flex items-center gap-2 px-3 min-h-[36px] bg-transparent hover:bg-slate-100/80 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+              aria-label="Open global search"
             >
-              <Menu className="w-3.5 h-3.5" />
-              <span>Chapters</span>
+              <Search className="w-3.5 h-3.5 text-slate-400" />
+              <span>Search</span>
+              <kbd className="hidden lg:inline-block text-[10px] font-mono text-slate-400 dark:text-slate-500 bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 px-1.5 py-0.5 rounded">
+                Ctrl K
+              </kbd>
             </button>
-          )}
 
-          <ThemeToggle />
-        </div>
+            <ThemeToggle />
+          </div>
 
-        {/* Mobile menu triggers & Theme Toggle */}
-        <div className="flex items-center gap-2 md:hidden">
-          {activeView === 'syllabus' && (
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 md:hidden shrink-0">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="min-h-[38px] px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-xl cursor-pointer flex items-center gap-1.5 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
-              title="Open Chapter Menu"
+              onClick={() => setIsGlobalSearchOpen(true)}
+              aria-label="Search Unlock Education"
+              className="w-[38px] h-[38px] flex items-center justify-center bg-transparent hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-lg cursor-pointer transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
-              <Menu className="w-4 h-4" />
-              <span>Chapters</span>
+              <Search className="w-4 h-4" />
             </button>
-          )}
-          <ThemeToggle />
+            {activeView === 'syllabus' && (
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                className="min-h-[38px] px-2.5 py-1.5 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-lg cursor-pointer flex items-center gap-1.5 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                title="Open Chapter Menu"
+              >
+                <Menu className="w-4 h-4" />
+                <span>Chapters</span>
+              </button>
+            )}
+            <ThemeToggle />
+          </div>
         </div>
       </header>
       )}
@@ -359,6 +370,7 @@ export default function App() {
                     setActiveView('syllabus');
                   }}
                   onNavigateToFormulas={() => setActiveView('formulas')}
+                  onNavigateToExams={() => setActiveView(lastExamsView)}
                   onNavigateToVideos={(playlistId, videoId) => {
                     setVideoNavTarget({ playlistId, videoId });
                     setActiveView('videos');
@@ -389,6 +401,7 @@ export default function App() {
                     setVideoNavTarget({});
                     setActiveView('videos');
                   }}
+                  onOpenPdf={handleOpenPdf}
                 />
               </motion.div>
             ) : activeView === 'videos' ? (
@@ -485,7 +498,14 @@ export default function App() {
                   </div>
                 </div>
 
-                {activeView === 'past-questions' ? <PastQuestions /> : <PdfLibrary />}
+                {activeView === 'past-questions' ? (
+                  <PastQuestions />
+                ) : (
+                  <PdfLibrary
+                    initialPdfId={pendingPdfId}
+                    onClearInitialPdf={() => setPendingPdfId(null)}
+                  />
+                )}
               </motion.div>
             ) : null}
           </AnimatePresence>
@@ -625,51 +645,133 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Footer Branding line */}
-      <footer className="print:hidden py-6 bg-white dark:bg-slate-950/30 border-t border-slate-200/50 dark:border-slate-800/40">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 px-4 md:px-8 max-w-7xl mx-auto">
-          <div className="text-[10px] text-slate-400 font-medium text-center md:text-left">
-            © 2026 Unlock Education. All rights reserved.
+      {/* Structured Compact Footer — Unlock Education */}
+      <footer className="print:hidden bg-white dark:bg-slate-950/60 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+            {/* Brand Column */}
+            <div className="md:col-span-5 space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0">
+                  <img src="/logo.png" alt="Unlock Education Logo" className="w-full h-full object-contain" />
+                </div>
+                <span className="font-display font-bold text-sm text-slate-900 dark:text-white tracking-tight">
+                  Unlock Education
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
+                Grade 12 Mathematics interactive learning portal — syllabus notes, formula registry, past exam proofs, HD study PDFs, and video lessons.
+              </p>
+            </div>
+
+            {/* Study Links Column */}
+            <div className="md:col-span-4 space-y-2.5">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-white">Study Resources</h3>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <button
+                  type="button"
+                  onClick={() => setActiveView('syllabus')}
+                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  Syllabus Chapters
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('formulas')}
+                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  Formula Registry
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('past-questions')}
+                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  Past Questions
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView('pdfs')}
+                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  Study PDF Library
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVideoNavTarget({});
+                    setActiveView('videos');
+                  }}
+                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  Video Lessons
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsGlobalSearchOpen(true)}
+                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                >
+                  Quick Search
+                </button>
+              </div>
+            </div>
+
+            {/* Official Channels Column */}
+            <div className="md:col-span-3 space-y-2.5">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-white">Official Channels</h3>
+              <div className="flex flex-wrap md:flex-col gap-2.5 text-xs text-slate-500 dark:text-slate-400">
+                <a
+                  href="https://www.facebook.com/UnlockEducation25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#1877F2] transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded"
+                >
+                  <Facebook className="w-3.5 h-3.5 shrink-0" />
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href="https://www.youtube.com/@unlockedu25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#FF0000] transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded"
+                >
+                  <Youtube className="w-3.5 h-3.5 shrink-0" />
+                  <span>YouTube</span>
+                </a>
+                <a
+                  href="https://t.me/UnlockEducation25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#229ED9] transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded"
+                >
+                  <Send className="w-3.5 h-3.5 shrink-0" />
+                  <span>Telegram</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsBugModalOpen(true)}
+                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors inline-flex items-center gap-2 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded"
+                >
+                  <Bug className="w-3.5 h-3.5 shrink-0" />
+                  <span>Report Bug / Feedback</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <a 
-              href="https://www.facebook.com/UnlockEducation25" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#1877F2] transition-colors flex items-center gap-1.5 rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
-            >
-              <Facebook className="w-4 h-4" />
-              <span className="hidden md:inline text-xs font-semibold">Facebook</span>
-            </a>
-            <a 
-              href="https://www.youtube.com/@unlockedu25" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#FF0000] transition-colors flex items-center gap-1.5 rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
-            >
-              <Youtube className="w-4 h-4" />
-              <span className="hidden md:inline text-xs font-semibold">YouTube</span>
-            </a>
-            <a 
-              href="https://t.me/UnlockEducation25" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-slate-400 hover:text-[#229ED9] transition-colors flex items-center gap-1.5 rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
-            >
-              <Send className="w-4 h-4" />
-              <span className="hidden md:inline text-xs font-semibold">Telegram</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => setIsBugModalOpen(true)}
-              className="text-slate-400 hover:text-emerald-500 transition-colors flex items-center gap-1.5 ml-1 cursor-pointer rounded-md py-1 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
-            >
-              <Bug className="w-4 h-4" />
-              <span className="hidden md:inline text-xs font-semibold">Report Bug</span>
-            </button>
+
+          <div className="pt-5 border-t border-slate-100 dark:border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 dark:text-slate-500">
+            <span>© 2026 Unlock Education. All rights reserved.</span>
+            <span>Grade 12 Mathematics Learning Portal</span>
           </div>
         </div>
       </footer>
+
+      {/* Global Search Command Palette (Ctrl+K) */}
+      <GlobalSearchModal
+        isOpen={isGlobalSearchOpen}
+        onClose={() => setIsGlobalSearchOpen(false)}
+        onSelect={handleGlobalSearchSelect}
+      />
 
       {/* Bug Report Modal */}
       <AnimatePresence>
