@@ -75,7 +75,7 @@ export default function ThemeToggle() {
         aria-expanded={isOpen}
         aria-haspopup="menu"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 min-h-[38px] bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all cursor-pointer shadow-2xs select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+        className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 min-h-[36px] bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
         title="Customize theme & color palette"
       >
         <span className="flex items-center justify-center">
@@ -84,7 +84,7 @@ export default function ThemeToggle() {
         <span className="hidden sm:inline-block">
           {getThemeLabel()}
         </span>
-        <Palette className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 opacity-80" />
+        <Palette className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 opacity-80 hidden sm:block" />
       </button>
 
       <AnimatePresence>

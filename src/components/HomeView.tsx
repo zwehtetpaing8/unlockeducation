@@ -145,7 +145,7 @@ export default function HomeView({
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left: Editorial Copy & Primary Action */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span className="text-indigo-600 dark:text-indigo-400">Unlock Education</span>
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
@@ -176,10 +176,10 @@ export default function HomeView({
               <button
                 type="button"
                 onClick={() => onSelectChapter(lastChapter?.id ?? 1)}
-                className="inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 px-5 sm:px-6 min-h-[44px] rounded-xl font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                className="inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 px-4 sm:px-6 min-h-[44px] max-w-full min-w-0 rounded-xl font-semibold text-xs sm:text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
               >
                 <BookOpen className="w-4 h-4 shrink-0" />
-                <span>
+                <span className="truncate">
                   {lastChapter
                     ? `Continue Chapter ${lastChapter.id}: ${lastChapter.title}`
                     : 'Start Chapter 1: Complex Numbers'}
@@ -210,7 +210,7 @@ export default function HomeView({
           </div>
 
           {/* Right: Textbook Mathematical Plate — f(x) = x³/3 − x & f'(x) = x² − 1 */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <figure className="bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <span className="font-medium text-slate-500 dark:text-slate-400">
@@ -432,7 +432,7 @@ export default function HomeView({
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
       >
         {/* Left column: Editorial Hairline Study Shortcuts */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="lg:col-span-5 min-w-0 space-y-5">
           <div className="space-y-1">
             <h2 className="text-xl md:text-2xl font-display font-semibold text-slate-950 dark:text-white tracking-tight">
               Study Workspace

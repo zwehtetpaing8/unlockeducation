@@ -239,21 +239,22 @@ export default function App() {
   const selectedChapter = chapters.find((ch) => ch.id === selectedChapterId) || chapters[0];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 print:bg-white print:text-black font-sans text-slate-800 dark:text-slate-200 antialiased flex flex-col pb-20 md:pb-0 transition-colors duration-200">
+    <>
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 print:bg-white print:text-black font-sans text-slate-800 dark:text-slate-200 antialiased flex flex-col pb-20 md:pb-0 transition-colors duration-200">
       {/* Top Main Navigation Header (Clean 3-Zone Editorial Contract) */}
       {!isReadingMode && (
       <header className="print:hidden sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className={`mx-auto w-full px-4 md:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-6 md:gap-8 ${activeView === 'syllabus' ? 'max-w-[1440px]' : 'max-w-7xl'}`}>
+        <div className={`mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 md:gap-8 ${activeView === 'syllabus' ? 'max-w-[1440px]' : 'max-w-7xl'}`}>
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setActiveView('home')}
-            className="flex items-center gap-2.5 text-left cursor-pointer group rounded-lg py-1 pr-1 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+            className="flex items-center gap-2 sm:gap-2.5 text-left cursor-pointer group rounded-lg py-1 pr-1 min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
           >
-            <div className="w-8 h-8 rounded-lg overflow-hidden bg-transparent flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg overflow-hidden bg-transparent flex items-center justify-center shrink-0">
               <img src="/logo.png" alt="Unlock Education Logo" className="w-full h-full object-contain" />
             </div>
-            <span className="font-display font-semibold text-base md:text-[17px] tracking-[-0.015em] text-slate-950 dark:text-white whitespace-nowrap shrink-0 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            <span className="font-display font-semibold text-[15px] sm:text-base md:text-[17px] tracking-[-0.015em] text-slate-950 dark:text-white whitespace-nowrap truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
               Unlock Education
             </span>
           </button>
@@ -323,12 +324,12 @@ export default function App() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2 md:hidden shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 md:hidden shrink-0">
             <button
               type="button"
               onClick={() => setIsGlobalSearchOpen(true)}
               aria-label="Search Unlock Education"
-              className="w-[38px] h-[38px] flex items-center justify-center bg-transparent hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-lg cursor-pointer transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+              className="w-[36px] h-[36px] flex items-center justify-center bg-transparent hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-lg cursor-pointer transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -336,11 +337,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="min-h-[38px] px-2.5 py-1.5 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-lg cursor-pointer flex items-center gap-1.5 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                className="min-h-[36px] px-2 sm:px-2.5 py-1.5 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 rounded-lg cursor-pointer flex items-center gap-1 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
                 title="Open Chapter Menu"
+                aria-label="Open Chapter Menu"
               >
-                <Menu className="w-4 h-4" />
-                <span>Chapters</span>
+                <Menu className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Chapters</span>
               </button>
             )}
             <ThemeToggle />
@@ -350,10 +352,10 @@ export default function App() {
       )}
 
       {/* Main Grid Workspace */}
-      <div className={`flex-1 flex flex-col w-full mx-auto items-stretch ${isReadingMode ? 'max-w-5xl' : activeView === 'syllabus' ? 'max-w-[1440px]' : 'max-w-7xl'}`}>
+      <div className={`flex-1 flex flex-col w-full min-w-0 mx-auto items-stretch ${isReadingMode ? 'max-w-5xl' : activeView === 'syllabus' ? 'max-w-[1440px]' : 'max-w-7xl'}`}>
         
         {/* Main Content Panel */}
-        <main className="flex-1 w-full p-4 md:p-6 lg:p-8">
+        <main className="flex-1 w-full min-w-0 p-4 md:p-6 lg:p-8">
           <AnimatePresence mode="wait">
             {activeView === 'home' ? (
               <motion.div
@@ -923,122 +925,119 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Mobile Bottom Navigation Bar — Crisp Edge-to-Edge Editorial Dock */}
-      <nav
-        aria-label="Mobile navigation"
-        className="print:hidden md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800/90"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      >
-        <div className="max-w-lg mx-auto grid grid-cols-5 h-[56px]">
-          <button
-            type="button"
-            onClick={() => setActiveView('home')}
-            aria-current={activeView === 'home' ? 'page' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
-              activeView === 'home'
-                ? 'text-slate-950 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            {activeView === 'home' && (
-              <motion.span
-                layoutId="mobileNavIndicator"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
-              />
-            )}
-            <Home className="w-[18px] h-[18px]" strokeWidth={activeView === 'home' ? 2.25 : 1.75} />
-            <span className="text-[10px] font-semibold tracking-tight">Home</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveView('syllabus')}
-            aria-current={activeView === 'syllabus' ? 'page' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
-              activeView === 'syllabus'
-                ? 'text-slate-950 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            {activeView === 'syllabus' && (
-              <motion.span
-                layoutId="mobileNavIndicator"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
-              />
-            )}
-            <BookOpen className="w-[18px] h-[18px]" strokeWidth={activeView === 'syllabus' ? 2.25 : 1.75} />
-            <span className="text-[10px] font-semibold tracking-tight">Learn</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setVideoNavTarget({});
-              setActiveView('videos');
-            }}
-            aria-current={activeView === 'videos' ? 'page' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
-              activeView === 'videos'
-                ? 'text-slate-950 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            {activeView === 'videos' && (
-              <motion.span
-                layoutId="mobileNavIndicator"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
-              />
-            )}
-            <PlayCircle className="w-[18px] h-[18px]" strokeWidth={activeView === 'videos' ? 2.25 : 1.75} />
-            <span className="text-[10px] font-semibold tracking-tight">Videos</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveView('formulas')}
-            aria-current={activeView === 'formulas' ? 'page' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
-              activeView === 'formulas'
-                ? 'text-slate-950 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            {activeView === 'formulas' && (
-              <motion.span
-                layoutId="mobileNavIndicator"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
-              />
-            )}
-            <Calculator className="w-[18px] h-[18px]" strokeWidth={activeView === 'formulas' ? 2.25 : 1.75} />
-            <span className="text-[10px] font-semibold tracking-tight">Formulas</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveView(lastExamsView)}
-            aria-current={activeView === 'past-questions' || activeView === 'pdfs' ? 'page' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
-              activeView === 'past-questions' || activeView === 'pdfs'
-                ? 'text-slate-950 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            {(activeView === 'past-questions' || activeView === 'pdfs') && (
-              <motion.span
-                layoutId="mobileNavIndicator"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute top-0 inset-x-4 h-[2px] bg-slate-950 dark:bg-white rounded-full"
-              />
-            )}
-            <FileText className="w-[18px] h-[18px]" strokeWidth={activeView === 'past-questions' || activeView === 'pdfs' ? 2.25 : 1.75} />
-            <span className="text-[10px] font-semibold tracking-tight">Exams</span>
-          </button>
-        </div>
-      </nav>
     </div>
+
+    {/* Mobile Bottom Navigation Bar — Viewport-Locked Edge-to-Edge Editorial Dock */}
+    <nav
+      aria-label="Mobile navigation"
+      className="print:hidden md:hidden fixed bottom-0 left-0 right-0 w-full max-w-[100vw] z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800/90 transform-gpu"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+    >
+      <div className="max-w-lg mx-auto grid grid-cols-5 h-[56px]">
+        <button
+          type="button"
+          onClick={() => setActiveView('home')}
+          aria-current={activeView === 'home' ? 'page' : undefined}
+          className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+            activeView === 'home'
+              ? 'text-slate-950 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-150 ${
+              activeView === 'home' ? 'bg-slate-950 dark:bg-white opacity-100' : 'opacity-0'
+            }`}
+          />
+          <Home className="w-[18px] h-[18px]" strokeWidth={activeView === 'home' ? 2.25 : 1.75} />
+          <span className="text-[10px] font-semibold tracking-tight">Home</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveView('syllabus')}
+          aria-current={activeView === 'syllabus' ? 'page' : undefined}
+          className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+            activeView === 'syllabus'
+              ? 'text-slate-950 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-150 ${
+              activeView === 'syllabus' ? 'bg-slate-950 dark:bg-white opacity-100' : 'opacity-0'
+            }`}
+          />
+          <BookOpen className="w-[18px] h-[18px]" strokeWidth={activeView === 'syllabus' ? 2.25 : 1.75} />
+          <span className="text-[10px] font-semibold tracking-tight">Learn</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setVideoNavTarget({});
+            setActiveView('videos');
+          }}
+          aria-current={activeView === 'videos' ? 'page' : undefined}
+          className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+            activeView === 'videos'
+              ? 'text-slate-950 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-150 ${
+              activeView === 'videos' ? 'bg-slate-950 dark:bg-white opacity-100' : 'opacity-0'
+            }`}
+          />
+          <PlayCircle className="w-[18px] h-[18px]" strokeWidth={activeView === 'videos' ? 2.25 : 1.75} />
+          <span className="text-[10px] font-semibold tracking-tight">Videos</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveView('formulas')}
+          aria-current={activeView === 'formulas' ? 'page' : undefined}
+          className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+            activeView === 'formulas'
+              ? 'text-slate-950 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-150 ${
+              activeView === 'formulas' ? 'bg-slate-950 dark:bg-white opacity-100' : 'opacity-0'
+            }`}
+          />
+          <Calculator className="w-[18px] h-[18px]" strokeWidth={activeView === 'formulas' ? 2.25 : 1.75} />
+          <span className="text-[10px] font-semibold tracking-tight">Formulas</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveView(lastExamsView)}
+          aria-current={activeView === 'past-questions' || activeView === 'pdfs' ? 'page' : undefined}
+          className={`relative flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500/40 ${
+            activeView === 'past-questions' || activeView === 'pdfs'
+              ? 'text-slate-950 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-150 ${
+              activeView === 'past-questions' || activeView === 'pdfs' ? 'bg-slate-950 dark:bg-white opacity-100' : 'opacity-0'
+            }`}
+          />
+          <FileText className="w-[18px] h-[18px]" strokeWidth={activeView === 'past-questions' || activeView === 'pdfs' ? 2.25 : 1.75} />
+          <span className="text-[10px] font-semibold tracking-tight">Exams</span>
+        </button>
+      </div>
+    </nav>
+    </>
   );
 }

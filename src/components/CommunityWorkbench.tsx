@@ -277,14 +277,14 @@ export default function CommunityWorkbench({
           <div
             role="tablist"
             aria-label="Filter updates by platform"
-            className="grid grid-cols-3 flex-1 sm:flex-none sm:inline-flex items-center gap-1 p-1 bg-slate-200/60 dark:bg-slate-800/80 rounded-lg border border-slate-200/70 dark:border-slate-700/60"
+            className="grid grid-cols-3 min-w-0 flex-1 sm:flex-none sm:inline-flex items-center gap-1 p-1 bg-slate-200/60 dark:bg-slate-800/80 rounded-lg border border-slate-200/70 dark:border-slate-700/60"
           >
             <button
               type="button"
               role="tab"
               aria-selected={sourceFilter === 'all'}
               onClick={() => handleFilterChange('all')}
-              className={`min-h-[36px] sm:min-h-0 px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1 tabular-nums ${
+              className={`min-h-[36px] sm:min-h-0 px-1.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1 tabular-nums min-w-0 ${
                 sourceFilter === 'all'
                   ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -341,7 +341,7 @@ export default function CommunityWorkbench({
         {/* Stage Manager Workspace: Center Active Window + Bottom Dock (Mobile) / Left 3D Angled Strip (Desktop) */}
         <div className="relative z-10 p-2.5 sm:p-5 lg:p-7 flex flex-col-reverse lg:flex-row items-stretch gap-3.5 sm:gap-5 lg:gap-7">
           {/* Stage Manager Recent Windows Strip (Horizontal snap dock on mobile, Left 3D angled strip on desktop) */}
-          <div className="lg:w-[228px] xl:w-[248px] shrink-0 flex flex-col justify-center">
+          <div className="w-full min-w-0 lg:w-[228px] xl:w-[248px] shrink-0 flex flex-col justify-center">
             {stripItems.length > 0 && (
               <div className="flex lg:hidden items-center justify-between px-1 mb-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 <span>More Updates</span>

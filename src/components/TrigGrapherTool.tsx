@@ -922,7 +922,7 @@ export default function TrigGrapherTool() {
   const midlineY = toSvgY(d);
 
   return (
-    <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 rounded-xl space-y-4">
+    <div className="lg:col-span-7 min-w-0 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 rounded-xl space-y-4">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -990,9 +990,9 @@ export default function TrigGrapherTool() {
       </div>
 
       {/* Function Selector & Live Equation Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
         <div
-          className="grid grid-cols-6 gap-1 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 rounded-xl shrink-0"
+          className="grid grid-cols-6 gap-1 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 rounded-xl w-full sm:w-auto sm:shrink-0"
           role="tablist"
           aria-label="Trigonometric function"
         >
@@ -1008,7 +1008,7 @@ export default function TrigGrapherTool() {
                   setFn(item.id);
                   setProbeX(null);
                 }}
-                className={`min-h-[38px] sm:min-h-[32px] px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+                className={`min-h-[36px] sm:min-h-[32px] px-1 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-bold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                   active
                     ? 'bg-indigo-600 text-white shadow-2xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1020,7 +1020,7 @@ export default function TrigGrapherTool() {
           })}
         </div>
 
-        <div className="px-3.5 py-2 bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-xl text-sm sm:text-base font-bold text-indigo-700 dark:text-indigo-300 text-center overflow-x-auto">
+        <div className="min-w-0 max-w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-xl text-sm sm:text-base font-bold text-indigo-700 dark:text-indigo-300 text-center overflow-x-auto">
           <Latex text={`$${equationLatex}$`} />
         </div>
       </div>

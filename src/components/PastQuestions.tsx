@@ -326,30 +326,30 @@ export default function PastQuestions() {
           </div>
 
           {/* Questions Only vs With Solutions Mode Switcher */}
-          <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 rounded-xl w-full sm:w-auto shrink-0">
+          <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 rounded-xl w-full sm:w-auto sm:shrink-0 min-w-0">
             <button
               type="button"
               onClick={() => setDisplayMode('questions-only')}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+              className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-[38px] rounded-lg text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap min-w-0 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 displayMode === 'questions-only'
-                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs font-bold'
+                  ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-semibold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <FileText className="w-3.5 h-3.5 shrink-0" />
-              <span>Questions Only ({pastQuestions.length})</span>
+              <FileText className="w-3.5 h-3.5 shrink-0 hidden sm:block" />
+              <span className="truncate">Questions Only ({pastQuestions.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setDisplayMode('practice')}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+              className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-[38px] rounded-lg text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap min-w-0 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 displayMode === 'practice'
-                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-2xs font-bold'
+                  ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-semibold'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              <span>With Solutions ({totalSolvedCount})</span>
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0 hidden sm:block" />
+              <span className="truncate">With Solutions ({totalSolvedCount})</span>
             </button>
           </div>
         </div>

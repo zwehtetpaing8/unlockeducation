@@ -15,6 +15,13 @@
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
 /* ============================================================================
    UNLOCK EDUCATION COLOR SYSTEM & EYE-COMFORT PALETTES
    Harmonized with the Unlock Education Brand Logo (Deep Navy, Sky Cyan & Gold)
